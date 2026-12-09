@@ -795,7 +795,7 @@ addEventListener('hashchange',route);
 const _da=drawAll;drawAll=function(){_da.apply(this,arguments);if(document.body.classList.contains('vit'))drawQuick()};
 
 /* ===== Conta (Supabase quando configurado; senão modo de teste) ===== */
-const SB_CFG={url:'',key:''};
+const SB_CFG={url:'https://tmkkfuocbokfrupxinfk.supabase.co',key:'sb_publishable_-5oVP0UJaoIe4FwSsriO7g_0mwju0tj'};
 let sb=null,USER=null,amode='up';
 const demo=!(SB_CFG.url&&SB_CFG.key);
 try{USER=JSON.parse(localStorage.getItem('lkz_demo_user')||'null')}catch(e){}
