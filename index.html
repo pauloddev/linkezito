@@ -216,10 +216,12 @@ body.vit .ed{display:none}
 /* SAUDE: clinica */
 .p-sau{text-align:center}
 .p-sau .ht{position:relative}
-.p-sau .ht .im{height:268px;border-radius:0 0 130px 130px}
-.p-sau .tags{position:absolute;left:14px;right:14px;bottom:16px;display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
-.p-sau .tags span{background:rgba(255,255,255,.93);color:#2a2a2a;padding:6px 13px;border-radius:99px;font-size:12.5px;font-weight:600}
-.p-sau .nm{margin-top:20px;font-size:15px;font-weight:700;color:var(--ac)}
+.p-sau .ht .im{height:230px;border-radius:0 0 44px 44px}
+.pg.p-sau .lgb,.pg.p-sau .lgb.hc{position:absolute;left:0;right:0;bottom:-52px;padding:0;margin:0;z-index:2}
+.pg.p-sau .lgc{display:none}
+.p-sau .tags{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;padding:16px 22px 0}
+.p-sau .tags span{background:var(--sf);color:var(--ink);padding:6px 13px;border-radius:99px;font-size:12.5px;font-weight:600}
+.p-sau .nm{margin-top:68px;font-size:15px;font-weight:700;color:var(--ac)}
 .p-sau h1{font-size:31px;line-height:1.1;padding:10px 24px 0}
 .p-sau .bio{padding:14px 28px 0;color:var(--mute)}
 .p-sau .cta{display:flex;flex-direction:column;gap:10px;padding:22px 24px 0}
@@ -648,8 +650,8 @@ food(d){const s=sv();return `<div class="pg p-food">{{LOGO}}<div class="wm">${es
 <div class="where"><div class="pin">${I.pin}</div><h2>Onde estamos</h2><p>${esc(d.address)}</p><p>${esc(d.hours)}</p><div style="margin-top:18px">${B('',map(),'','Como chegar')}</div></div>
 <div class="foot">${esc(d.name)} · ${esc(d.local)}</div></div>`},
 
-sau(d){const s=sv();return `<div class="pg p-sau">{{LOGO}}<div class="ht">${img('hero')}<div class="tags">${s.slice(0,3).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
-<div class="nm">${esc(d.name)}</div><h1>${em(d.tagline)}</h1><p class="bio">${esc(d.bio)}</p>
+sau(d){const s=sv();return `<div class="pg p-sau"><div class="ht">${img('hero')}{{LOGO}}</div>
+<div class="nm">${esc(d.name)}</div><h1>${em(d.tagline)}</h1><div class="tags">${s.slice(0,3).map(x=>`<span>${esc(x)}</span>`).join('')}</div><p class="bio">${esc(d.bio)}</p>
 <div class="cta">${B('',wa('Olá! Quero agendar uma consulta.'),I.wa,esc(d.cta))}${B('o',igU(),I.ig,'Instagram')}</div>
 <div class="q">${I.quote}<p>${em('Cuidar de você vai além do que se vê: envolve *rotina, história e afeto.*')}</p></div>
 <section><h2>Como posso <em>te ajudar</em></h2><div class="cd">${s.map(x=>`<div><span class="ic">${I.heart}</span><b>${esc(x)}</b></div>`).join('')}</div></section>
