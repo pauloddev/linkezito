@@ -16,12 +16,12 @@ button,input,textarea{font-family:inherit}
 
 /* ===== SHELL ===== */
 .top{background:var(--bg0);color:#fff;border-bottom:1px solid transparent;border-image:var(--grad) 1}
-.top .in{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.top .in{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .mark{display:flex;align-items:center;gap:2px;font:800 26px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
 .mark i{display:inline-block;width:15px;height:24px;border-radius:9px;background:var(--glow);margin:0 1px;transform:rotate(12deg)}
 .top p{margin:0;font-size:14px;color:var(--soft)}
-.logo{display:block;height:46px;width:auto}
-.app{max-width:1240px;margin:0 auto;padding:36px 24px 72px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;justify-content:center}
+.logo{display:block;height:40px;width:auto}
+.app{max-width:1240px;margin:0 auto;padding:24px 24px 72px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;justify-content:center}
 .ctrl{flex:1 1 520px;max-width:640px;display:flex;flex-direction:column;gap:22px}
 .head h1{margin:0;font:800 clamp(30px,4vw,44px)/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;text-wrap:balance}
 .head p{margin:10px 0 0;font-size:17px;line-height:1.55;color:var(--soft);max-width:560px}
@@ -371,7 +371,9 @@ input[type=checkbox]{accent-color:var(--brand);width:18px;height:18px}
 @media (max-width:900px){
  .top .in{padding:10px 16px}.top .in p{display:none}.logo{height:34px}
  .app{padding:20px 14px calc(96px + env(safe-area-inset-bottom));gap:0;display:block}
- .ctrl{max-width:none;gap:16px}
+ .ctrl{max-width:720px;margin:0 auto;gap:16px}
+ .ctrl button:not(.pc):not(.pb){min-height:44px}
+ #pal button{min-height:0}
  .head p{font-size:15px}
  .card{padding:18px 16px;border-radius:20px}
  .stage{display:none;height:auto;width:auto}
@@ -710,7 +712,7 @@ $('tabP').onclick=()=>{mq.__y=scrollY;setTab(true)};
 mq.addEventListener('change',()=>{if(!mq.matches){document.body.classList.remove('pv');$('tabE').classList.add('on');$('tabP').classList.remove('on')}});
 const _dp=drawPage;drawPage=function(){_dp.apply(this,arguments);if(mq.matches&&!document.body.classList.contains('pv')&&window.__ready)$('tabP').classList.add('dot')};
 /* desktop: ajusta o tamanho do celular à altura da janela */
-function fitPhone(){const k=mq.matches?1:Math.max(.55,Math.min(1,(innerHeight-28)/780));$('screen').closest('.stage').style.setProperty('--k',k.toFixed(3))}
+function fitPhone(){const hh=document.querySelector('.top').offsetHeight;const k=mq.matches?1:Math.max(.5,Math.min(1,(innerHeight-hh-48)/780));$('screen').closest('.stage').style.setProperty('--k',k.toFixed(3))}
 addEventListener('resize',fitPhone);mq.addEventListener('change',fitPhone);fitPhone();
 
 window.__ready=1;
