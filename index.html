@@ -439,6 +439,23 @@ input[type=checkbox]{accent-color:var(--brand);width:18px;height:18px}
 .aterms a{color:#fff}.aterms{margin:0;font-size:12px;line-height:1.5;color:var(--soft);text-align:center}
 .ademo{margin:0;font-size:12px;color:var(--brand2);text-align:center;border:1px dashed #ffb02e66;border-radius:10px;padding:7px 10px}
 body.amo{overflow:hidden}
+
+.slugrow{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#131313;overflow:hidden}
+.slugrow span{padding:0 0 0 13px;color:var(--soft);font-size:15px;white-space:nowrap}
+.slugrow input{border:0;background:none;color:var(--ink);font-size:16px;padding:12px 13px 12px 2px;min-height:46px;width:100%;min-width:0;outline:none}
+.slugrow:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,51,153,.22)}
+.pubrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pubrow .btn{min-height:48px}.pubrow .btn.off{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+#slugMsg.err{color:#ff8a8a}#slugMsg.ok{color:#7be0a4}#slugMsg a{color:#FFB02E}
+body.pub{background:var(--pbg,#fff)}
+body.pub .top,body.pub .ctrl,body.pub .mbar,body.pub .sheetbar,body.pub .island,body.pub .status,body.pub .glare,body.pub .home,body.pub .sidebtn,body.pub #toast,body.pub .amod{display:none!important}
+body.pub .app{display:block;padding:0;max-width:none}
+body.pub .stage{display:block!important;position:static!important;width:auto!important;height:auto!important;flex:none!important;animation:none!important;border-radius:0!important;margin:0}
+body.pub .phone{transform:none!important;margin:0!important;width:auto!important;height:auto!important;max-width:none!important}
+body.pub .bezel{padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+body.pub .screen{height:auto!important;min-height:100vh;border-radius:0!important;max-width:520px;margin:0 auto}
+body.pub .scroll{height:auto!important;overflow:visible!important}
+.nf{max-width:420px;margin:18vh auto;padding:24px;text-align:center}.nf h1{font:800 30px 'Bricolage Grotesque',sans-serif;margin:0 0 10px}.nf p{color:var(--soft);margin:0 0 20px}.nf a{color:#FFB02E;font-weight:700}
 </style>
 </head>
 <body>
@@ -447,6 +464,10 @@ body.amo{overflow:hidden}
 <div class="app">
   <div class="ctrl">
     <div class="edbar"><div><b>Área do cliente</b><span>Aqui o cliente personaliza tudo, depois de assinar. (Prévia da etapa)</span></div><a href="#" id="backHome">← Página inicial</a></div>
+    <div class="card ed" id="pubCard"><h2>Endereço da sua página</h2>
+      <div class="slugrow"><span>linkezito.com.br/</span><input id="slug" maxlength="30" placeholder="nomedonegocio" autocapitalize="none" autocomplete="off" spellcheck="false" aria-label="Endereço da página"></div>
+      <p class="hint" id="slugMsg">Letras minúsculas, números e hífen (3 a 30 caracteres).</p>
+      <div class="pubrow"><button class="btn go" id="pubBtn" type="button">Publicar página</button><span class="hint" id="saveSt"></span></div></div>
     <div class="head"><h1>Todos os seus links reunidos em um lugar só.</h1><p>Uma página bonita com seus serviços, preços e horários. Você monta em minutos e divulga em um link só.</p></div>
 
     <div class="card plans"><h2>Simule o plano</h2><p class="hint">Troque de plano para ver o que muda no editor e na página.</p><div class="pl3" id="plans"></div><ul class="inc" id="inc"></ul></div>
@@ -802,9 +823,9 @@ try{USER=JSON.parse(localStorage.getItem('lkz_demo_user')||'null')}catch(e){}
 async function initAuth(){
  if(demo){$('aDemo').hidden=false;return}
  try{await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
-  sb=supabase.createClient(SB_CFG.url,SB_CFG.key);
+  sb=supabase.createClient(SB_CFG.url,SB_CFG.key,{auth:{flowType:'pkce'}});if(PUBM){await loadPublic(PUBM[1]);return}
   const {data}=await sb.auth.getSession();USER=data.session?data.session.user:null;
-  sb.auth.onAuthStateChange((_e,ss)=>{USER=ss?ss.user:null;uiAuth()});uiAuth();route()}catch(e){$('aMsg').textContent='Não foi possível conectar. Tente de novo.'}}
+  sb.auth.onAuthStateChange((_e,ss)=>{USER=ss?ss.user:null;uiAuth();if(USER)setTimeout(loadMine,0)});uiAuth();route();await loadMine()}catch(e){$('aMsg').textContent='Não foi possível conectar. Tente de novo.'}}
 function uiAuth(){const b=$('tLogin');b.textContent=USER?'Minha conta':'Entrar'}
 function ptErr(m){m=String(m||'').toLowerCase();
  if(m.includes('invalid login'))return 'E-mail ou senha incorretos.';
@@ -825,14 +846,14 @@ function setMode(m){amode=m;const up=m==='up';
  amsg('')}
 function openAuth(m){if(USER&&!m){location.hash='editor';return}setMode(m||'up');$('amod').classList.add('on');document.body.classList.add('amo');setTimeout(()=>$('aMail').focus(),50)}
 function closeAuth(){$('amod').classList.remove('on');document.body.classList.remove('amo')}
-function goEditor(){closeAuth();location.hash='editor';route()}
+function goEditor(){closeAuth();location.hash='editor';route();loadMine()}
 $('aSwap').onclick=e=>{const b=e.target.closest('[data-m]');if(b)setMode(b.dataset.m)};
 $('aClose').onclick=closeAuth;
 $('amod').addEventListener('mousedown',e=>{if(e.target===$('amod'))closeAuth()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('amod').classList.contains('on')){closeAuth();e.stopImmediatePropagation()}},true);
 $('aEye').onclick=()=>{const i=$('aPass'),h=i.type==='password';i.type=h?'text':'password';$('aEye').textContent=h?'Ocultar':'Mostrar'};
 $('tLogin').onclick=()=>{if(USER){if(confirm('Sair da conta?'))signOut();return}openAuth('in')};
-async function signOut(){if(sb)await sb.auth.signOut();USER=null;try{localStorage.removeItem('lkz_demo_user')}catch(e){}uiAuth();history.pushState('',document.title,location.pathname);route()}
+async function signOut(){if(sb)await sb.auth.signOut();USER=null;try{localStorage.removeItem('lkz_demo_user')}catch(e){}location.replace('/')}
 $('aGoogle').onclick=async()=>{amsg('');
  if(demo){USER={email:'conta.google@teste',demo:1};try{localStorage.setItem('lkz_demo_user',JSON.stringify(USER))}catch(e){}uiAuth();goEditor();return}
  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/#editor'}});if(error)amsg(ptErr(error.message),'err')};
@@ -850,6 +871,67 @@ $('aForm').onsubmit=async ev=>{ev.preventDefault();amsg('');
    else amsg('Enviamos um link de confirmação para '+em+'. Abra o e-mail para continuar.','ok')}
   else{const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)amsg(ptErr(error.message),'err');else goEditor()}
  }catch(e){amsg('Sem conexão. Tente de novo.','err')}finally{bt.disabled=false}};
+
+/* ===== Salvar, publicar e página pública ===== */
+let ROW=null,loadedFor=null,loading=false,saveT=null,saveQ=Promise.resolve();
+const PUBM=location.pathname.match(/^\/([a-z0-9][a-z0-9-]{2,29})\/?$/);
+const SLUG_RE=/^[a-z0-9][a-z0-9-]{2,29}$/;
+const SNAPK=['p','data','colors','imgs','links','font','bt','bgm','showPrices','prices','ag'];
+const snapshot=()=>{const o={};SNAPK.forEach(k=>o[k]=S[k]);return JSON.parse(JSON.stringify(o))};
+function applySnap(sn){if(!sn||!sn.p)return;SNAPK.forEach(k=>{if(sn[k]!==undefined)S[k]=sn[k]});
+ S.data={...PRESETS[S.p].d,...(sn.data||{})};
+ S.imgs={hero:'',g:[],logo:'',cover:'',...(sn.imgs||{})};S.imgs.g=(S.imgs.g||[]).map(x=>x||'')}
+const stTxt=t=>{const e=$('saveSt');if(e)e.textContent=t||''};
+function slugMsg(t,k,html){const m=$('slugMsg');if(html)m.innerHTML=t;else m.textContent=t;m.className='hint '+(k||'')}
+function shrink(b){return new Promise(res=>{const i=new Image();const u=URL.createObjectURL(b);i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height));const c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(r=>{URL.revokeObjectURL(u);res(r||b)},'image/webp',.86)};i.onerror=()=>res(b);i.src=u})}
+async function upImg(u,name){if(!u||!/^blob:/.test(u))return u;
+ const b=await (await fetch(u)).blob();const w=await shrink(b);const path=USER.id+'/'+name+'-'+Date.now().toString(36)+'.webp';
+ const {error}=await sb.storage.from('pages').upload(path,w,{contentType:'image/webp',upsert:true});if(error)throw error;
+ return SB_CFG.url+'/storage/v1/object/public/pages/'+path}
+async function uploadImgs(){const I=S.imgs;let ch=false;
+ for(const k of ['hero','logo','cover']){const n=await upImg(I[k],k);if(n!==I[k]){I[k]=n;ch=true}}
+ for(let i=0;i<I.g.length;i++){const n=await upImg(I.g[i],'g'+i);if(n!==I.g[i]){I.g[i]=n;ch=true}}
+ return ch}
+function uiPub(){const b=$('pubBtn');if(!b)return;const on=!!(ROW&&ROW.published);
+ b.textContent=on?'Despublicar':'Publicar página';b.classList.toggle('off',on);
+ if(ROW&&ROW.slug&&on)slugMsg('No ar: <a href="/'+ROW.slug+'" target="_blank" rel="noopener">linkezito.com.br/'+ROW.slug+'</a>','ok',true)}
+async function doSave(o){o=o||{};if(!sb||!USER||loading)return;stTxt('Salvando…');
+ try{
+  if(await uploadImgs()){loading=true;drawPage();loading=false}
+  const f={data:snapshot()};const sl=$('slug').value.trim();let bad=0;
+  if(sl&&!SLUG_RE.test(sl)){bad=1;slugMsg('Use de 3 a 30 letras minúsculas, números ou hífen.','err');if(o.published){stTxt('');return}}
+  else if(sl!==((ROW&&ROW.slug)||''))f.slug=sl||null;
+  if(o.published!==undefined){if(o.published&&!sl&&!(ROW&&ROW.slug)){slugMsg('Escolha um endereço para publicar.','err');stTxt('');return}f.published=o.published}
+  const q=ROW?sb.from('pages').update(f).eq('id',ROW.id):sb.from('pages').insert({user_id:USER.id,...f});
+  const {data,error}=await q.select().single();
+  if(error){const c=error.code||'';
+   if(c==='23505')slugMsg('Esse endereço já está em uso. Escolha outro.','err');
+   else if(c==='23514')slugMsg('Esse endereço não pode ser usado. Escolha outro.','err');
+   else slugMsg('Não foi possível salvar. Tente de novo.','err');
+   stTxt('');return}
+  ROW=data;const h=new Date();stTxt('Salvo às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0'));
+  if(!bad){if(f.slug!==undefined||f.published!==undefined)slugMsg('Letras minúsculas, números e hífen (3 a 30 caracteres).','');uiPub()}
+ }catch(e){stTxt('');slugMsg('Falha ao salvar. Confira a conexão e tente de novo.','err')}}
+const saveNow=o=>(saveQ=saveQ.then(()=>doSave(o)));
+function scheduleSave(){if(!sb||!USER||loading||!window.__ready||!document.body.classList.contains('edt'))return;clearTimeout(saveT);stTxt('Alterações pendentes…');saveT=setTimeout(()=>saveNow(),1600)}
+const _dp3=drawPage;drawPage=function(){_dp3.apply(this,arguments);scheduleSave()};
+$('slug').oninput=e=>{const v=e.target.value.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');if(v!==e.target.value)e.target.value=v;slugMsg('Letras minúsculas, números e hífen (3 a 30 caracteres).','');scheduleSave()};
+$('pubBtn').onclick=()=>{clearTimeout(saveT);saveNow({published:!(ROW&&ROW.published)})};
+async function loadMine(){if(!sb||!USER||loadedFor===USER.id)return;loadedFor=USER.id;loading=true;
+ try{const {data}=await sb.from('pages').select('*').eq('user_id',USER.id).maybeSingle();ROW=data||null;
+  if(ROW){applySnap(ROW.data);S.plan=ROW.plan}else S.plan='basic';
+  $('slug').value=(ROW&&ROW.slug)||'';
+  document.body.classList.contains('edt')?drawFields():0;drawAll()}catch(e){}
+ loading=false;uiPub()}
+async function loadPublic(slug){
+ const nf=()=>{document.body.innerHTML='<div class="nf"><h1>Página não encontrada</h1><p>Este endereço não existe ou ainda não foi publicado.</p><a href="/">Criar a minha página no Linkezito</a></div>'};
+ try{const {data}=await sb.from('pages').select('plan,data,slug').eq('slug',slug).maybeSingle();
+  if(!data||!data.data||!data.data.p)return nf();
+  document.body.classList.add('pub');document.body.classList.remove('vit','edt');
+  applySnap(data.data);S.plan=data.plan;loading=true;drawPage();loading=false;
+  document.title=(S.data.name&&!/sua marca/i.test(S.data.name)?S.data.name:'Linkezito');
+  document.body.style.setProperty('--pbg',S.colors.bg);
+ }catch(e){nf()}}
 route();uiAuth();initAuth();
 
 window.__ready=1;
