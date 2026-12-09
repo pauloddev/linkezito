@@ -56,6 +56,15 @@ button,input,textarea{font-family:inherit}
 .btn.alt{background:transparent;color:#fff;border:2px solid var(--brand);box-shadow:none}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
+
+/* ===== VITRINE x ÁREA DO CLIENTE ===== */
+.edbar{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(255,51,153,.14),rgba(255,176,46,.07))}
+.edbar b{display:block;font:800 18px 'Bricolage Grotesque',sans-serif}.edbar span{font-size:13px;color:var(--soft)}
+.edbar a{color:#fff;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid var(--line);border-radius:99px;padding:9px 16px}
+body.edt .edbar{display:flex}body.edt .head,body.edt .quick{display:none}
+body.vit .ed{display:none}
+.quick .btn.go{align-self:stretch;justify-content:center;font-size:16px;padding:15px 20px}
+
 /* ===== CELULAR ===== */
 .stage{--k:1;flex:0 0 calc(380px*var(--k));width:calc(380px*var(--k));height:calc(780px*var(--k));display:flex;flex-direction:column;align-items:center;gap:14px;position:sticky;top:14px}
 .phone{position:relative;width:380px;height:780px;flex:none;transform:scale(var(--k));transform-origin:top center;margin-bottom:calc(780px*(var(--k) - 1))}
@@ -406,24 +415,35 @@ input[type=checkbox]{accent-color:var(--brand);width:18px;height:18px}
 
 <div class="app">
   <div class="ctrl">
+    <div class="edbar"><div><b>Área do cliente</b><span>Aqui o cliente personaliza tudo, depois de assinar. (Prévia da etapa)</span></div><a href="#" id="backHome">← Página inicial</a></div>
     <div class="head"><h1>Todos os seus links reunidos em um lugar só.</h1><p>Uma página bonita com seus serviços, preços e horários. Você monta em minutos e divulga em um link só.</p></div>
 
     <div class="card plans"><h2>Simule o plano</h2><p class="hint">Troque de plano para ver o que muda no editor e na página.</p><div class="pl3" id="plans"></div><ul class="inc" id="inc"></ul></div>
 
     <div class="card"><h2><b>1</b>Escolha o layout</h2><div class="presets" id="presets"></div></div>
+    <div class="card quick"><h2><b>2</b>Personalize rapidinho</h2>
+      <p class="hint">Veja a página com a sua cara. O resto você ajusta depois de assinar.</p>
+      <div class="grid2">
+        <div class="fld full"><label for="qName">Nome do negócio</label><input id="qName" maxlength="40"></div>
+        <div class="fld full"><label for="qTag">Frase principal</label><input id="qTag" maxlength="70"></div>
+      </div>
+      <div class="cols"><label><input type="color" id="qAc" aria-label="Cor de destaque">Cor de destaque</label></div>
+      <button class="btn go" id="goEdit" type="button">Começar com 7 dias de teste</button>
+      <p class="hint" style="margin:0;text-align:center">Garantia de reembolso na primeira cobrança.</p>
+    </div>
 
-    <div class="card"><h2><b>2</b>Seus dados</h2>
+    <div class="card ed"><h2><b>2</b>Seus dados</h2>
       <div class="grid2" id="fields"></div>
     </div>
 
-    <div class="card"><h2><b>3</b>Seus links</h2>
+    <div class="card ed"><h2><b>3</b>Seus links</h2>
       <p class="hint">Adicione seu site, catálogo, cardápio, TikTok, YouTube e o que mais quiser. Em TikTok, YouTube e Facebook basta digitar o @ do seu perfil: o botão abre direto nele.</p>
       <div class="ch" id="lkQuick"></div>
       <div id="lkRows"></div>
       <div class="tgl"><button class="btn alt" id="lkAdd">Adicionar link</button><span id="lkCnt"></span></div>
     </div>
 
-    <div class="card"><h2><b>4</b>Cores e estilo</h2>
+    <div class="card ed"><h2><b>4</b>Cores e estilo</h2>
       <p class="hint">Paletas sugeridas para este layout:</p><div class="pal" id="pal"></div>
       <div class="cols" id="cols"></div>
       <div class="opts">
@@ -433,13 +453,13 @@ input[type=checkbox]{accent-color:var(--brand);width:18px;height:18px}
       </div>
     </div>
 
-    <div class="card"><h2><b>5</b>Fotos</h2>
+    <div class="card ed"><h2><b>5</b>Fotos</h2>
       <p class="hint">As fotos são cortadas na mesma proporção, sem distorcer. Aparecem só nesta tela e não ficam salvas.</p>
       <div class="row"><label class="btn">Logo ou foto de perfil<input id="fLogo" type="file" accept="image/*" hidden></label><button class="btn alt" id="bCover">Foto de capa<i class="tag">Pro</i></button><input id="fCover" type="file" accept="image/*" hidden><label class="btn">Foto principal<input id="fHero" type="file" accept="image/*" hidden></label><label class="btn alt">Galeria (várias)<input id="fGal" type="file" accept="image/*" multiple hidden></label><button class="btn alt" id="fClear">Limpar fotos</button></div>
       <p class="hint">Logo ou foto de perfil: redondo, em todos os planos. Foto de capa atrás do logo: a partir do Pro. Básico: até 4 fotos na galeria e sem vídeos. Pro e Negócio: até 8 fotos e carrossel de vídeos.</p>
     </div>
 
-    <div class="card gate" id="cPr"><h2><b>6</b>Serviços e preços<i class="tag">Negócio</i></h2>
+    <div class="card ed gate" id="cPr"><h2><b>6</b>Serviços e preços<i class="tag">Negócio</i></h2>
       <p class="hint">Mostre sua tabela de preços na página. Até 15 itens.</p>
       <div class="tgl"><label><input type="checkbox" id="prOn"> Mostrar tabela na página</label><span id="prCnt"></span></div>
       <div id="prRows"></div>
@@ -447,7 +467,7 @@ input[type=checkbox]{accent-color:var(--brand);width:18px;height:18px}
       <div class="lockov" id="lkPr"></div>
     </div>
 
-    <div class="card gate" id="cAg"><h2><b>7</b>Agendamento<i class="tag">Negócio</i></h2>
+    <div class="card ed gate" id="cAg"><h2><b>7</b>Agendamento<i class="tag">Negócio</i></h2>
       <p class="hint">Defina seus dias, turnos e horários. Seu cliente escolhe um horário livre e confirma pelo WhatsApp, sem preencher nada.</p>
       <div class="tgl"><label><input type="checkbox" id="agOn"> Mostrar agendamento na página</label></div>
       <div class="sg"><span class="sl">Dias de atendimento</span><div class="ch" id="agDays"></div></div>
@@ -714,6 +734,18 @@ const _dp=drawPage;drawPage=function(){_dp.apply(this,arguments);if(mq.matches&&
 /* desktop: ajusta o tamanho do celular à altura da janela */
 function fitPhone(){const hh=document.querySelector('.top').offsetHeight;const k=mq.matches?1:Math.max(.5,Math.min(1,(innerHeight-hh-48)/780));$('screen').closest('.stage').style.setProperty('--k',k.toFixed(3))}
 addEventListener('resize',fitPhone);mq.addEventListener('change',fitPhone);fitPhone();
+
+/* vitrine x área do cliente */
+function drawQuick(){$('qName').value=S.data.name||'';$('qTag').value=S.data.tagline||'';$('qAc').value=S.colors.ac}
+$('qName').oninput=e=>{S.data.name=e.target.value;drawPage()};
+$('qTag').oninput=e=>{S.data.tagline=e.target.value;drawPage()};
+$('qAc').oninput=e=>{S.colors.ac=e.target.value;drawPage();drawColors()};
+function route(){const e=location.hash==='#editor';document.body.classList.toggle('edt',e);document.body.classList.toggle('vit',!e);if(e)drawFields();else drawQuick();scrollTo(0,0)}
+$('goEdit').onclick=()=>{location.hash='editor'};
+$('backHome').onclick=ev=>{ev.preventDefault();history.pushState('',document.title,location.pathname+location.search);route()};
+addEventListener('hashchange',route);
+const _da=drawAll;drawAll=function(){_da.apply(this,arguments);if(document.body.classList.contains('vit'))drawQuick()};
+route();
 
 window.__ready=1;
 </script>
