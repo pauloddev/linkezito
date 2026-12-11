@@ -413,6 +413,7 @@ input[type=checkbox]{accent-color:var(--brand);width:18px;height:18px}
 
 .tlogin{background:none;border:1.5px solid var(--line);color:#fff;border-radius:99px;padding:9px 18px;font:700 14px 'Bricolage Grotesque',sans-serif;cursor:pointer;min-height:40px}
 .tlogin:hover{border-color:var(--brand)}
+.acctm{position:fixed;z-index:90;min-width:220px;max-width:calc(100vw - 16px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.45)}.acctm .am-mail{padding:8px 10px 2px;font-weight:600;color:var(--ink);word-break:break-all;font-size:14px}.acctm .am-plan{padding:0 10px 8px;color:var(--soft);font-size:13px;border-bottom:1px solid var(--line);margin-bottom:6px}.acctm button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:inherit;font-size:14px;padding:10px;border-radius:9px;cursor:pointer}.acctm button:hover,.acctm button:focus-visible{background:rgba(255,255,255,.07);outline:none}.acctm .am-out{color:#ff7a8a}
 .amod{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,10,12,.72);backdrop-filter:blur(6px)}
 .amod.on{display:flex;animation:fd .2s ease}
 .abox{position:relative;width:100%;max-width:420px;max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px 26px 24px;display:flex;flex-direction:column;gap:14px}
@@ -852,7 +853,16 @@ $('aClose').onclick=closeAuth;
 $('amod').addEventListener('mousedown',e=>{if(e.target===$('amod'))closeAuth()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('amod').classList.contains('on')){closeAuth();e.stopImmediatePropagation()}},true);
 $('aEye').onclick=()=>{const i=$('aPass'),h=i.type==='password';i.type=h?'text':'password';$('aEye').textContent=h?'Ocultar':'Mostrar'};
-$('tLogin').onclick=()=>{if(USER){if(confirm('Sair da conta?'))signOut();return}openAuth('in')};
+function closeAcct(){const m=document.getElementById('acctMenu');if(m)m.remove()}
+function openAcct(){closeAcct();const b=$('tLogin'),r=b.getBoundingClientRect(),m=document.createElement('div');m.id='acctMenu';m.className='acctm';
+ const pl=(typeof PLAN!=='undefined'&&PLAN[S.plan||'basic'])||{n:'Básico'};
+ m.innerHTML='<div class="am-mail"></div><div class="am-plan">Plano '+pl.n+'</div><button type="button" data-a="ed">Abrir editor</button><button type="button" data-a="out" class="am-out">Sair da conta</button>';
+ m.querySelector('.am-mail').textContent=(USER&&USER.email)||'';
+ m.style.top=(r.bottom+8)+'px';m.style.right=Math.max(8,innerWidth-r.right)+'px';document.body.appendChild(m);
+ m.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='out'){closeAcct();signOut()}else{closeAcct();location.hash='editor'}}}
+document.addEventListener('mousedown',e=>{if(!e.target.closest('#acctMenu')&&!e.target.closest('#tLogin'))closeAcct()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAcct()});
+$('tLogin').onclick=()=>{if(USER){if(document.getElementById('acctMenu'))closeAcct();else openAcct();return}openAuth('in')};
 async function signOut(){if(sb)await sb.auth.signOut();USER=null;try{localStorage.removeItem('lkz_demo_user')}catch(e){}location.replace('/')}
 $('aGoogle').onclick=async()=>{amsg('');
  if(demo){USER={email:'conta.google@teste',demo:1};try{localStorage.setItem('lkz_demo_user',JSON.stringify(USER))}catch(e){}uiAuth();goEditor();return}
