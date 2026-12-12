@@ -66,8 +66,8 @@ body.vit .ed{display:none}
 .quick .btn.go{align-self:stretch;justify-content:center;font-size:16px;padding:15px 20px}
 
 /* ===== CELULAR ===== */
-.stage{--k:1;flex:0 0 calc(380px*var(--k));width:calc(380px*var(--k));height:calc(780px*var(--k) + 62px);display:flex;flex-direction:column;align-items:center;gap:14px;position:sticky;top:14px}
-.qcol{display:flex;align-items:center;justify-content:center;gap:6px;height:32px;margin-bottom:12px;flex:none;max-width:100%}
+.stage{--k:1;flex:0 0 calc(380px*var(--k));width:calc(380px*var(--k));height:auto;display:flex;flex-direction:column;align-items:center;gap:14px;position:sticky;top:14px}
+.qcol{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 6px;width:100%;max-width:192px;margin-bottom:6px;flex:none}
 .qcol>span{font:700 12px 'Bricolage Grotesque',sans-serif;color:rgba(255,255,255,.72);margin-right:2px;white-space:nowrap}
 .qcol button{width:24px;height:24px;flex:none;border-radius:50%;border:2px solid rgba(255,255,255,.35);padding:0;cursor:pointer;transition:transform .15s}
 .qcol button:hover{transform:scale(1.12)}
@@ -846,7 +846,7 @@ $('tabP').onclick=()=>{mq.__y=scrollY;setTab(true)};
 mq.addEventListener('change',()=>{if(!mq.matches){document.body.classList.remove('pv');$('tabE').classList.add('on');$('tabP').classList.remove('on')}});
 const _dp=drawPage;drawPage=function(){_dp.apply(this,arguments);if(mq.matches&&!document.body.classList.contains('pv')&&window.__ready)$('tabP').classList.add('dot')};
 /* desktop: ajusta o tamanho do celular à altura da janela */
-function fitPhone(){const hh=document.querySelector('.top').offsetHeight;const k=mq.matches?1:Math.max(.5,Math.min(1,(innerHeight-hh-112)/780));$('screen').closest('.stage').style.setProperty('--k',k.toFixed(3))}
+function fitPhone(){const hh=document.querySelector('.top').offsetHeight;const k=mq.matches?1:Math.max(.5,Math.min(1,(innerHeight-hh-130)/780));$('screen').closest('.stage').style.setProperty('--k',k.toFixed(3))}
 addEventListener('resize',fitPhone);mq.addEventListener('change',fitPhone);fitPhone();
 
 /* vitrine x área do cliente */
