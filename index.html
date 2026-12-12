@@ -1119,7 +1119,7 @@ async function loadPublic(slug){
   document.title=(S.data.name&&!/sua marca/i.test(S.data.name)?S.data.name:'Linkezito');
   document.body.style.setProperty('--pbg',S.colors.bg);
  }catch(e){nf()}}
-route();uiAuth();initAuth();
+if(!(location.hash==="#editor"&&!demo&&!PUBM))route();uiAuth();initAuth();
 
 window.__ready=1;
 </script>
