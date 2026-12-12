@@ -91,6 +91,7 @@ body.vit .ed{display:none}
 .pg a{color:inherit;text-decoration:none}
 .pg p{margin:0}
 .pg .im{background-size:cover;background-position:center;width:100%}
+body:not(.pub) .pg [data-slot]{cursor:pointer}body:not(.pub) .pg .ph[data-slot]{position:relative}body:not(.pub) .pg .ph[data-slot]::after{content:'+';position:absolute;right:8px;bottom:8px;width:24px;height:24px;border-radius:50%;background:var(--ac);color:var(--onac);font:700 17px/24px sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}body:not(.pub) .pg [data-slot]:not(.ph):hover{outline:2px dashed var(--ac);outline-offset:-5px}
 .pg .ph{display:flex;align-items:center;justify-content:center;color:color-mix(in srgb,var(--ink) 38%,var(--bg));background:repeating-linear-gradient(135deg,transparent 0 12px,color-mix(in srgb,var(--ink) 4%,transparent) 12px 24px),linear-gradient(135deg,color-mix(in srgb,var(--ac) 30%,var(--bg)),color-mix(in srgb,var(--ac) 8%,var(--bg)))}
 .pg svg{display:block;flex:0 0 auto}
 .pg .b{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 20px;border-radius:999px;font-weight:700;font-size:15px;background:var(--ac);color:var(--onac)}
@@ -532,7 +533,7 @@ body.pub .scroll{height:auto!important;overflow:visible!important}
     </div>
 
     <div class="card ed"><h2><b>5</b>Fotos</h2>
-      <p class="hint">As fotos são cortadas na mesma proporção, sem distorcer. Aparecem só nesta tela e não ficam salvas.</p>
+      <p class="hint">As fotos são cortadas na mesma proporção, sem distorcer. Dica: toque direto nas molduras da prévia (logo, capa e fotos) para adicionar ou trocar.</p>
       <div class="row"><label class="btn">Logo ou foto de perfil<input id="fLogo" type="file" accept="image/*" hidden></label><button class="btn alt" id="bCover">Foto de capa<i class="tag">Pro</i></button><input id="fCover" type="file" accept="image/*" hidden><label class="btn">Foto principal<input id="fHero" type="file" accept="image/*" hidden></label><label class="btn alt">Galeria (várias)<input id="fGal" type="file" accept="image/*" multiple hidden></label><button class="btn alt" id="fClear">Limpar fotos</button></div>
       <p class="hint">Logo ou foto de perfil: redondo, em todos os planos. Foto de capa atrás do logo: a partir do Pro. Básico: até 4 fotos na galeria e sem vídeos. Pro e Negócio: até 8 fotos e carrossel de vídeos.</p>
     </div>
@@ -689,8 +690,8 @@ const NET={tiktok:{ph:'@seuusuario',f:h=>'https://www.tiktok.com/@'+h,d:/tiktok\
 function linkUrl(l){const v=String(l.u||'').trim();if(!v)return '';const n=NET[l.k];if(n&&!/^https?:/i.test(v)&&!v.includes('/')&&!n.d.test(v))return n.f(v.replace(/^@/,'').replace(/\s+/g,''));return safeUrl(v)}
 function lkHTML(){const it=S.links.filter(l=>l.n.trim()&&linkUrl(l)).slice(0,8);if(!it.length)return '';return `<section class="xw"><h2>Meus links</h2><div class="lks">${it.map(l=>`<a class="b o" href="${esc(linkUrl(l))}" target="_blank" rel="noopener"><span>${esc(l.n)}</span><span class="ar">${I.arrow}</span></a>`).join('')}</div></section>`}
 function logoHTML(){const L=S.imgs.logo,C=S.imgs.cover,pro=rk()>=2;
- const lg=L?`<div class="im" style="background-image:url('${L}')"></div>`:`<div class="im ph lgt">SEU LOGO AQUI</div>`;
- const cv=pro?`<div class="lgc">${C?`<div class="im" style="background-image:url('${C}')"></div>`:`<div class="im ph">${I.cam}</div>`}</div>`:'';
+ const lg=L?`<div class="im" data-slot="logo" title="Trocar logo" style="background-image:url('${L}')"></div>`:`<div class="im ph lgt" data-slot="logo" title="Adicionar logo" role="button" aria-label="Adicionar logo">SEU LOGO AQUI</div>`;
+ const cv=pro?`<div class="lgc">${C?`<div class="im" data-slot="cover" title="Trocar capa" style="background-image:url('${C}')"></div>`:`<div class="im ph" data-slot="cover" title="Adicionar foto de capa" role="button" aria-label="Adicionar foto de capa">${I.cam}</div>`}</div>`:'';
  return `<div class="lgb${pro?' hc':''}">${cv}<div class="lgr">${lg}</div></div>`}
 function renderPage(){const h=R[S.p](S.data).replace('{{LOGO}}',logoHTML());let ex='';if(rk()>=3){ex+=prHTML();if(S.ag.on)ex+=agHTML()}ex+=lkHTML();return ex?h.replace('<div class="foot">',ex+'<div class="foot">'):h}
 function nudge(min){const t=$('toast');t.innerHTML=`<span>Disponível no plano <b>${PLAN[min].n}</b> (R$ ${PLAN[min].p}/mês)</span><button id="tgo">Ver no ${PLAN[min].n}</button>`;t.classList.add('on');$('tgo').onclick=()=>{setPlan(min);t.classList.remove('on')};clearTimeout(nudge.h);nudge.h=setTimeout(()=>t.classList.remove('on'),4500)}
@@ -702,7 +703,7 @@ function setPreset(k){S.p=k;S.data={...PRESETS[k].d};const p=PRESETS[k].pal[0];S
 function lum(h){const n=parseInt(h.slice(1),16);const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)}
 const onc=h=>lum(h)>.42?'#161616':'#FFFFFF';
 
-function img(slot,cls=''){const u=slot==='hero'?S.imgs.hero:S.imgs.g[slot];return u?`<div class="im ${cls}" style="background-image:url('${u}')"></div>`:`<div class="im ph ${cls}">${I.cam}</div>`}
+function img(slot,cls=''){const u=slot==='hero'?S.imgs.hero:S.imgs.g[slot];return u?`<div class="im ${cls}" data-slot="${slot}" title="Trocar foto" style="background-image:url('${u}')"></div>`:`<div class="im ph ${cls}" data-slot="${slot}" title="Adicionar foto" role="button" aria-label="Adicionar foto">${I.cam}</div>`}
 const wa=(msg)=>`https://wa.me/${digits(S.data.whats)}${msg?`?text=${encodeURIComponent(msg)}`:''}`;
 const igU=()=>`https://instagram.com/${esc(String(S.data.insta||'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').split(/[/?]/)[0])}`;
 const safeUrl=x=>{const u=String(x||'').trim();if(!u)return '';if(/^(https?:|mailto:|tel:)/i.test(u))return u;return 'https://'+u.replace(/^\/+/,'')};
@@ -834,6 +835,9 @@ $('fGal').onchange=e=>{const mx=rk()<2?4:8;const fs=[...e.target.files];if(fs.le
 $('fLogo').onchange=e=>{const f=e.target.files[0];if(f){S.imgs.logo=URL.createObjectURL(f);drawPage()}};
 $('bCover').onclick=()=>{if(rk()<2)nudge('pro');else $('fCover').click()};
 $('fCover').onchange=e=>{const f=e.target.files[0];if(f){S.imgs.cover=URL.createObjectURL(f);drawPage()}};
+function pickSlot(k){if(k==='cover'&&rk()<2)return nudge('pro');if(/^\d+$/.test(k)&&+k>=(rk()<2?4:8))return nudge('pro');
+ const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{const x=f.files&&f.files[0];if(!x)return;const u=URL.createObjectURL(x);if(k==='hero')S.imgs.hero=u;else if(k==='logo')S.imgs.logo=u;else if(k==='cover')S.imgs.cover=u;else S.imgs.g[+k]=u;drawPage()};f.click()}
+$('page').addEventListener('click',e=>{if(document.body.classList.contains('pub'))return;const t=e.target.closest('[data-slot]');if(!t)return;e.preventDefault();e.stopPropagation();pickSlot(t.dataset.slot)},true);
 $('fClear').onclick=()=>{S.imgs={hero:'',g:[],logo:'',cover:''};drawPage()};
 setPreset('bel');
 
