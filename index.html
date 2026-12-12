@@ -1014,7 +1014,7 @@ function slugMsg(t,k,html){const m=$('slugMsg');if(html)m.innerHTML=t;else m.tex
 function shrink(b){return new Promise(res=>{const i=new Image();const u=URL.createObjectURL(b);i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height));const c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(r=>{URL.revokeObjectURL(u);res(r||b)},'image/webp',.86)};i.onerror=()=>res(b);i.src=u})}
 async function upImg(u,name){if(!u||!/^blob:/.test(u))return u;
  const b=await (await fetch(u)).blob();const w=await shrink(b);const path=USER.id+'/'+name+'-'+Date.now().toString(36)+'.webp';
- const {error}=await sb.storage.from('pages').upload(path,w,{contentType:'image/webp',upsert:true});if(error)throw error;
+ const {error}=await sb.storage.from('pages').upload(path,w,{contentType:'image/webp',upsert:false});if(error)throw error;
  return SB_CFG.url+'/storage/v1/object/public/pages/'+path}
 async function uploadImgs(){const I=S.imgs;let ch=false;
  for(const k of ['hero','logo','cover']){const n=await upImg(I[k],k);if(n!==I[k]){I[k]=n;ch=true}}
@@ -1025,7 +1025,8 @@ function uiPub(){uiChg();const b=$('pubBtn');if(!b)return;const on=!!(ROW&&ROW.p
  if(ROW&&ROW.slug&&on)slugMsg('No ar: <a href="/'+ROW.slug+'" target="_blank" rel="noopener">linkezito.com.br/'+ROW.slug+'</a>','ok',true)}
 async function doSave(o){o=o||{};if(!sb||!USER||loading)return;stTxt('Salvando…');
  try{
-  if(await uploadImgs()){loading=true;drawPage();loading=false}
+  let upd=false;try{upd=await uploadImgs()}catch(er){console.error('upload',er);PEND=true;uiChg();stTxt('');note('Não foi possível enviar a foto agora. Use JPG, PNG ou WebP e tente de novo.');return}
+  if(upd){loading=true;drawPage();loading=false}
   const f={data:snapshot()};PEND=false;const sl=$('slug').value.trim();let bad=0;const live=o.published===true||!!o.live;if(live)f.pub_data=f.data;
   if(sl&&!SLUG_RE.test(sl)){bad=1;slugMsg('Use de 3 a 30 letras minúsculas, números ou hífen.','err');if(live){PEND=true;stTxt('');return}}
   else if(sl!==((ROW&&ROW.slug)||'')){if(SLUGOK===false&&SLUGV===sl){bad=1;slugMsg('Esse endereço não está disponível. Escolha outro.','err');if(live){PEND=true;stTxt('');return}}else f.slug=sl||null}
@@ -1041,7 +1042,7 @@ async function doSave(o){o=o||{};if(!sb||!USER||loading)return;stTxt('Salvando�
    PEND=true;uiChg();stTxt('');return}
   ROW=data;if(o.live)note('Alterações publicadas. Já estão no ar.');const h=new Date();stTxt((chgDirty()?'Rascunho salvo às ':'Salvo às ')+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0'));
   if(!bad){if(f.slug!==undefined||f.published!==undefined)slugMsg('Letras minúsculas, números e hífen (3 a 30 caracteres).','');uiPub()}
- }catch(e){stTxt('');slugMsg('Falha ao salvar. Confira a conexão e tente de novo.','err')}}
+ }catch(e){console.error('save',e);PEND=true;uiChg();stTxt('');slugMsg('Falha ao salvar. Confira a conexão e tente de novo.','err')}}
 const saveNow=o=>(saveQ=saveQ.then(()=>doSave(o)));
 function scheduleSave(){if(!sb||!USER||loading||!window.__ready||!document.body.classList.contains('edt'))return;clearTimeout(saveT);PEND=true;uiChg();stTxt('Alterações pendentes…');saveT=setTimeout(()=>saveNow(),1600)}
 const _dp3=drawPage;drawPage=function(){_dp3.apply(this,arguments);scheduleSave()};
