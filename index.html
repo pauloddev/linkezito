@@ -91,7 +91,7 @@ body.vit .ed{display:none}
 .pg a{color:inherit;text-decoration:none}
 .pg p{margin:0}
 .pg .im{background-size:cover;background-position:center;width:100%}
-body:not(.pub) .pg [data-slot]{cursor:pointer}body:not(.pub) .pg .ph[data-slot]{position:relative}body:not(.pub) .pg .ph[data-slot]::after{content:'+';position:absolute;right:8px;bottom:8px;width:24px;height:24px;border-radius:50%;background:var(--ac);color:var(--onac);font:700 17px/24px sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}body:not(.pub) .pg [data-slot]:not(.ph):hover{outline:2px dashed var(--ac);outline-offset:-5px}
+body:not(.pub) .pg [data-slot]{cursor:pointer}body:not(.pub) .pg .ph[data-slot]{position:relative}body:not(.pub) .pg .ph[data-slot]::after{content:'+';position:absolute;right:8px;bottom:8px;width:24px;height:24px;border-radius:50%;background:var(--ac);color:var(--onac);font:700 17px/24px sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}body:not(.pub) .pg .ph.lk{opacity:.6}body:not(.pub) .pg .ph.lk::after{content:'Pro';width:auto;padding:0 9px;border-radius:99px;font:800 11px/24px sans-serif}body:not(.pub) .pg [data-slot]:not(.ph):hover{outline:2px dashed var(--ac);outline-offset:-5px}
 .pg .ph{display:flex;align-items:center;justify-content:center;color:color-mix(in srgb,var(--ink) 38%,var(--bg));background:repeating-linear-gradient(135deg,transparent 0 12px,color-mix(in srgb,var(--ink) 4%,transparent) 12px 24px),linear-gradient(135deg,color-mix(in srgb,var(--ac) 30%,var(--bg)),color-mix(in srgb,var(--ac) 8%,var(--bg)))}
 .pg svg{display:block;flex:0 0 auto}
 .pg .b{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 20px;border-radius:999px;font-weight:700;font-size:15px;background:var(--ac);color:var(--onac)}
@@ -470,7 +470,7 @@ body.amo{overflow:hidden}
 .slugrow input{border:0;background:none;color:var(--ink);font-size:16px;padding:12px 13px 12px 2px;min-height:46px;width:100%;min-width:0;outline:none}
 .slugrow:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,51,153,.22)}
 .pubrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.pubrow .btn{min-height:48px}.pubrow .btn.off{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.pubrow .btn[hidden],.chgn[hidden]{display:none}.chgn{margin-top:10px;color:#FFB02E}.pubrow .btn{min-height:48px}.pubrow .btn.off{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
 .sugs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.sugs:empty{display:none}.sugs small{color:var(--soft);font-size:13px;font-weight:700}.sugs button{border:1.5px solid var(--line);background:#131313;color:var(--ink);border-radius:99px;padding:8px 14px;min-height:36px;font:700 13px 'Manrope',sans-serif;cursor:pointer}.sugs button:hover,.sugs button:focus-visible{border-color:var(--brand);outline:none}
 #slugMsg.err{color:#ff8a8a}#slugMsg.ok{color:#7be0a4}#slugMsg a{color:#FFB02E}
 body.pub{background:var(--pbg,#fff)}
@@ -494,7 +494,7 @@ body.pub .scroll{height:auto!important;overflow:visible!important}
       <div class="slugrow"><span>linkezito.com.br/</span><input id="slug" maxlength="30" placeholder="nomedonegocio" autocapitalize="none" autocomplete="off" spellcheck="false" aria-label="Endereço da página"></div>
       <p class="hint" id="slugMsg">Letras minúsculas, números e hífen (3 a 30 caracteres).</p>
       <div class="sugs" id="slugSugs" aria-live="polite"></div>
-      <div class="pubrow"><button class="btn go" id="pubBtn" type="button">Publicar página</button><span class="hint" id="saveSt"></span></div><div class="subrow" id="subRow" hidden></div></div>
+      <div class="pubrow"><button class="btn go" id="pubBtn" type="button">Publicar página</button><button class="btn go" id="pubChg" type="button" hidden>Publicar alterações</button><span class="hint" id="saveSt"></span></div><p class="hint chgn" id="chgNote" hidden>Você mexeu na página. Essas alterações só aparecem para seus clientes depois de clicar em Publicar alterações.</p><div class="subrow" id="subRow" hidden></div></div>
     <div class="head"><h1>Todos os seus links reunidos em um lugar só.</h1><p>Uma página bonita com seus serviços, preços e horários. Você monta em minutos e divulga em um link só.</p></div>
 
     <div class="card plans"><h2>Simule o plano</h2><p class="hint">Troque de plano para ver o que muda no editor e na página.</p><div class="pl3" id="plans"></div><ul class="inc" id="inc"></ul></div>
@@ -535,6 +535,7 @@ body.pub .scroll{height:auto!important;overflow:visible!important}
     <div class="card ed"><h2><b>5</b>Fotos</h2>
       <p class="hint">As fotos são cortadas na mesma proporção, sem distorcer. Dica: toque direto nas molduras da prévia (logo, capa e fotos) para adicionar ou trocar.</p>
       <div class="row"><label class="btn">Logo ou foto de perfil<input id="fLogo" type="file" accept="image/*" hidden></label><button class="btn alt" id="bCover">Foto de capa<i class="tag">Pro</i></button><input id="fCover" type="file" accept="image/*" hidden><label class="btn">Foto principal<input id="fHero" type="file" accept="image/*" hidden></label><label class="btn alt">Galeria (várias)<input id="fGal" type="file" accept="image/*" multiple hidden></label><button class="btn alt" id="fClear">Limpar fotos</button></div>
+      <p class="hint" id="gCnt" style="font-weight:700"></p>
       <p class="hint">Logo ou foto de perfil: redondo, em todos os planos. Foto de capa atrás do logo: a partir do Pro. Básico: até 4 fotos na galeria e sem vídeos. Pro e Negócio: até 8 fotos e carrossel de vídeos.</p>
     </div>
 
@@ -703,7 +704,10 @@ function setPreset(k){S.p=k;S.data={...PRESETS[k].d};const p=PRESETS[k].pal[0];S
 function lum(h){const n=parseInt(h.slice(1),16);const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)}
 const onc=h=>lum(h)>.42?'#161616':'#FFFFFF';
 
-function img(slot,cls=''){const u=slot==='hero'?S.imgs.hero:S.imgs.g[slot];return u?`<div class="im ${cls}" data-slot="${slot}" title="Trocar foto" style="background-image:url('${u}')"></div>`:`<div class="im ph ${cls}" data-slot="${slot}" title="Adicionar foto" role="button" aria-label="Adicionar foto">${I.cam}</div>`}
+const maxG=()=>rk()<2?4:8;
+const LOCKI='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
+function img(slot,cls=''){if(slot!=='hero'&&+slot>=maxG())return document.body.classList.contains('pub')?'':`<div class="im ph lk ${cls}" data-slot="${slot}" title="Disponível no plano Pro" role="button" aria-label="Foto disponível no plano Pro">${LOCKI}</div>`;
+ const u=slot==='hero'?S.imgs.hero:S.imgs.g[slot];return u?`<div class="im ${cls}" data-slot="${slot}" title="Trocar foto" style="background-image:url('${u}')"></div>`:`<div class="im ph ${cls}" data-slot="${slot}" title="Adicionar foto" role="button" aria-label="Adicionar foto">${I.cam}</div>`}
 const wa=(msg)=>`https://wa.me/${digits(S.data.whats)}${msg?`?text=${encodeURIComponent(msg)}`:''}`;
 const igU=()=>`https://instagram.com/${esc(String(S.data.insta||'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').split(/[/?]/)[0])}`;
 const safeUrl=x=>{const u=String(x||'').trim();if(!u)return '';if(/^(https?:|mailto:|tel:)/i.test(u))return u;return 'https://'+u.replace(/^\/+/,'')};
@@ -734,7 +738,7 @@ bel(d){const s=sv();return `<div class="pg p-bel">{{LOGO}}
 <a class="lb" href="${map()}" target="_blank" rel="noopener"><span class="ic">${I.pin}</span>Como chegar<span>${I.arrow}</span></a>
 <a class="lb" href="${igU()}" target="_blank" rel="noopener"><span class="ic">${I.ig}</span>Instagram<span>${I.arrow}</span></a>
 <a class="lb" href="${mail()}"><span class="ic">${I.mail}</span>Enviar e-mail<span>${I.arrow}</span></a></div>
-<section><h2>Trabalhos em destaque</h2><div class="g4">${[1,2,3,4].map(i=>img(i)).join('')}</div></section>
+<section><h2>Trabalhos em destaque</h2><div class="g4">${[0,1,2,3].map(i=>img(i)).join('')}</div></section>
 <section data-pro="vid"><h2>Vídeos</h2><div class="strip">${vids(6)}</div></section>
 <section><h2>Agende sem burocracia</h2><form id="fm"><input name="n" placeholder="Seu nome (opcional)"><input name="s" placeholder="Serviço desejado (opcional)"><textarea name="m" placeholder="Mensagem (opcional)"></textarea><small>Preencha só o que quiser. Nenhum campo é obrigatório.</small><a class="b" id="fmGo" href="${wa()}" target="_blank" rel="noopener">${I.wa}<span>Enviar pelo WhatsApp</span></a></form></section>
 <section><h2>Onde estamos</h2><div class="info">${row(I.pin,'Endereço',esc(d.address),map())}${row(I.clock,'Atendimento',esc(d.hours),map())}</div></section>
@@ -810,7 +814,7 @@ const q=$('lkQuick');q.innerHTML='';[['TikTok','tiktok'],['YouTube','youtube'],[
 function drawPrices(){$('prOn').checked=S.showPrices;const el=$('prRows');el.innerHTML='';S.prices.forEach((p,i)=>{const r=document.createElement('div');r.className='prr';r.innerHTML=`<input aria-label="Serviço ${i+1}" placeholder="Serviço"><input aria-label="Valor" placeholder="R$ 00,00"><button aria-label="Remover item" title="Remover">×</button>`;const [a,b,x]=r.children;a.value=p.n;b.value=p.v;a.oninput=()=>{p.n=a.value;drawPage()};b.oninput=()=>{p.v=b.value;drawPage()};x.onclick=()=>{S.prices.splice(i,1);drawPrices();drawPage()};el.appendChild(r)});$('prCnt').textContent=S.prices.length+' de 15';$('prAdd').disabled=S.prices.length>=15}
 function drawAgenda(){const A=S.ag;$('agOn').checked=A.on;const dv=$('agDays');dv.innerHTML='';[1,2,3,4,5,6,0].forEach(i=>{const b=document.createElement('button');b.className='chip'+(A.days[i]?' on':'');b.textContent=WD[i];b.onclick=()=>{A.days[i]=A.days[i]?0:1;drawAgenda();drawPage()};dv.appendChild(b)});
 const tv=$('agTurns');tv.innerHTML='';['m','t','n'].forEach(k=>{const T=A.turns[k];const r=document.createElement('div');r.className='trn';r.innerHTML=`<label><input type="checkbox"> ${TN[k]}</label><input type="time" aria-label="Início ${TN[k]}"><span>até</span><input type="time" aria-label="Fim ${TN[k]}">`;const [lb,a,,b]=r.children;const cb=lb.querySelector('input');cb.checked=T.on;a.value=T.a;b.value=T.b;cb.onchange=()=>{T.on=cb.checked;drawPage()};a.oninput=()=>{T.a=a.value;drawPage()};b.oninput=()=>{T.b=b.value;drawPage()};tv.appendChild(r)});$('agDur').value=A.dur}
-function drawPage(){drawQcol();const P=PRESETS[S.p];const sc=$('screen');const c=S.colors;const fo=rk()>=2&&FONTS[S.font]?FONTS[S.font]:[P.f1,P.f2];
+function drawPage(){drawQcol();{const g=$('gCnt');if(g)g.textContent='Galeria: '+nG()+' de '+maxG()+' fotos'+(rk()<2?' (o plano Pro libera até 8)':'')}const P=PRESETS[S.p];const sc=$('screen');const c=S.colors;const fo=rk()>=2&&FONTS[S.font]?FONTS[S.font]:[P.f1,P.f2];
 sc.style.setProperty('--bg',c.bg);sc.style.setProperty('--ink',c.ink);sc.style.setProperty('--ac',c.ac);sc.style.setProperty('--onac',onc(c.ac));sc.style.setProperty('--f1',fo[0]);sc.style.setProperty('--f2',fo[1]);
 sc.dataset.bt=rk()>=2?S.bt:'';
 const top=$('scroll').scrollTop;const d0=document.querySelector('#page .agd');const dl=d0?d0.scrollLeft:0;
@@ -831,11 +835,15 @@ $('agOn').onchange=e=>{S.ag.on=e.target.checked;drawPage()};
 $('agDur').onchange=e=>{S.ag.dur=+e.target.value;S.ag.sel.s='';drawPage()};
 
 $('fHero').onchange=e=>{const f=e.target.files[0];if(f){S.imgs.hero=URL.createObjectURL(f);drawPage()}};
-$('fGal').onchange=e=>{const mx=rk()<2?4:8;const fs=[...e.target.files];if(fs.length>mx&&rk()<2)nudge('pro');fs.slice(0,mx).forEach((f,i)=>{S.imgs.g[i]=URL.createObjectURL(f)});drawPage()};
+function note(m){const t=$('toast');t.innerHTML='<span>'+m+'</span>';t.classList.add('on');clearTimeout(nudge.h);nudge.h=setTimeout(()=>t.classList.remove('on'),4200)}
+const nG=()=>{let n=0;for(let i=0;i<maxG();i++)if(S.imgs.g[i])n++;return n};
+$('fGal').onchange=e=>{const mx=maxG(),fs=[...e.target.files],fr=[];for(let i=0;i<mx;i++)if(!S.imgs.g[i])fr.push(i);
+ if(fs.length>fr.length){if(rk()<2)nudge('pro');else note('Limite de '+mx+' fotos na galeria. Só as primeiras entraram.')}
+ fs.slice(0,fr.length).forEach((f,j)=>{S.imgs.g[fr[j]]=URL.createObjectURL(f)});e.target.value='';drawPage()};
 $('fLogo').onchange=e=>{const f=e.target.files[0];if(f){S.imgs.logo=URL.createObjectURL(f);drawPage()}};
 $('bCover').onclick=()=>{if(rk()<2)nudge('pro');else $('fCover').click()};
 $('fCover').onchange=e=>{const f=e.target.files[0];if(f){S.imgs.cover=URL.createObjectURL(f);drawPage()}};
-function pickSlot(k){if(k==='cover'&&rk()<2)return nudge('pro');if(/^\d+$/.test(k)&&+k>=(rk()<2?4:8))return nudge('pro');
+function pickSlot(k){if(k==='cover'&&rk()<2)return nudge('pro');if(/^\d+$/.test(k)&&+k>=maxG())return rk()<2?nudge('pro'):note('Limite de '+maxG()+' fotos na galeria.');
  const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{const x=f.files&&f.files[0];if(!x)return;const u=URL.createObjectURL(x);if(k==='hero')S.imgs.hero=u;else if(k==='logo')S.imgs.logo=u;else if(k==='cover')S.imgs.cover=u;else S.imgs.g[+k]=u;drawPage()};f.click()}
 $('page').addEventListener('click',e=>{if(document.body.classList.contains('pub'))return;const t=e.target.closest('[data-slot]');if(!t)return;e.preventDefault();e.stopPropagation();pickSlot(t.dataset.slot)},true);
 $('fClear').onclick=()=>{S.imgs={hero:'',g:[],logo:'',cover:''};drawPage()};
@@ -991,11 +999,13 @@ $('aForm').onsubmit=async ev=>{ev.preventDefault();amsg('');
  }catch(e){amsg('Sem conexão. Tente de novo.','err')}finally{bt.disabled=false}};
 
 /* ===== Salvar, publicar e página pública ===== */
-let ROW=null,loadedFor=null,loading=false,saveT=null,saveQ=Promise.resolve();
+let ROW=null,loadedFor=null,loading=false,saveT=null,saveQ=Promise.resolve(),PEND=false;
+function chgDirty(){return !!(ROW&&ROW.published&&(PEND||JSON.stringify(ROW.data)!==JSON.stringify(ROW.pub_data)))}
+function uiChg(){const d=chgDirty(),b=$('pubChg'),n=$('chgNote');if(b)b.hidden=!d;if(n)n.hidden=!d}
 const PUBM=location.pathname.match(/^\/([a-z0-9][a-z0-9-]{2,29})\/?$/);
 const SLUG_RE=/^[a-z0-9][a-z0-9-]{2,29}$/;
 const SNAPK=['p','data','colors','imgs','links','font','bt','bgm','showPrices','prices','ag'];
-const snapshot=()=>{const o={};SNAPK.forEach(k=>o[k]=S[k]);return JSON.parse(JSON.stringify(o))};
+const snapshot=()=>{const o={};SNAPK.forEach(k=>o[k]=S[k]);const r=JSON.parse(JSON.stringify(o));if(r.imgs){const mx=maxG();r.imgs.g=(r.imgs.g||[]).map((x,i)=>i<mx?x:'');if(rk()<2)r.imgs.cover=''}return r};
 function applySnap(sn){if(!sn||!sn.p)return;SNAPK.forEach(k=>{if(sn[k]!==undefined)S[k]=sn[k]});
  S.data={...PRESETS[S.p].d,...(sn.data||{})};
  S.imgs={hero:'',g:[],logo:'',cover:'',...(sn.imgs||{})};S.imgs.g=(S.imgs.g||[]).map(x=>x||'')}
@@ -1010,29 +1020,30 @@ async function uploadImgs(){const I=S.imgs;let ch=false;
  for(const k of ['hero','logo','cover']){const n=await upImg(I[k],k);if(n!==I[k]){I[k]=n;ch=true}}
  for(let i=0;i<I.g.length;i++){const n=await upImg(I.g[i],'g'+i);if(n!==I.g[i]){I.g[i]=n;ch=true}}
  return ch}
-function uiPub(){const b=$('pubBtn');if(!b)return;const on=!!(ROW&&ROW.published);
+function uiPub(){uiChg();const b=$('pubBtn');if(!b)return;const on=!!(ROW&&ROW.published);
  b.textContent=on?'Despublicar':'Publicar página';b.classList.toggle('off',on);
  if(ROW&&ROW.slug&&on)slugMsg('No ar: <a href="/'+ROW.slug+'" target="_blank" rel="noopener">linkezito.com.br/'+ROW.slug+'</a>','ok',true)}
 async function doSave(o){o=o||{};if(!sb||!USER||loading)return;stTxt('Salvando…');
  try{
   if(await uploadImgs()){loading=true;drawPage();loading=false}
-  const f={data:snapshot()};const sl=$('slug').value.trim();let bad=0;
-  if(sl&&!SLUG_RE.test(sl)){bad=1;slugMsg('Use de 3 a 30 letras minúsculas, números ou hífen.','err');if(o.published){stTxt('');return}}
-  else if(sl!==((ROW&&ROW.slug)||'')){if(SLUGOK===false&&SLUGV===sl){bad=1;slugMsg('Esse endereço não está disponível. Escolha outro.','err');if(o.published){stTxt('');return}}else f.slug=sl||null}
-  if(o.published!==undefined){if(o.published&&!sl&&!(ROW&&ROW.slug)){slugMsg('Escolha um endereço para publicar.','err');stTxt('');return}f.published=o.published}
+  const f={data:snapshot()};PEND=false;const sl=$('slug').value.trim();let bad=0;const live=o.published===true||!!o.live;if(live)f.pub_data=f.data;
+  if(sl&&!SLUG_RE.test(sl)){bad=1;slugMsg('Use de 3 a 30 letras minúsculas, números ou hífen.','err');if(live){PEND=true;stTxt('');return}}
+  else if(sl!==((ROW&&ROW.slug)||'')){if(SLUGOK===false&&SLUGV===sl){bad=1;slugMsg('Esse endereço não está disponível. Escolha outro.','err');if(live){PEND=true;stTxt('');return}}else f.slug=sl||null}
+  if(o.published!==undefined){if(o.published&&!sl&&!(ROW&&ROW.slug)){slugMsg('Escolha um endereço para publicar.','err');PEND=true;stTxt('');return}f.published=o.published}
   const q=ROW?sb.from('pages').update(f).eq('id',ROW.id):sb.from('pages').insert({user_id:USER.id,...f});
   const {data,error}=await q.select().single();
   if(error){const c=error.code||'';
    if(c==='23505'){slugMsg('Esse endereço já está em uso. Escolha outro.','err');slugCheck()}
    else if(c==='23514')slugMsg('Esse endereço não pode ser usado. Escolha outro.','err');
    else if(/assinatura_inativa/.test(error.message||''))slugMsg('Assine um plano para publicar a página.','err');
+   else if(/limite_(fotos|capa)/.test(error.message||''))note('Seu plano não comporta essas fotos. Remova algumas ou mude de plano.');
    else slugMsg('Não foi possível salvar. Tente de novo.','err');
-   stTxt('');return}
-  ROW=data;const h=new Date();stTxt('Salvo às '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0'));
+   PEND=true;uiChg();stTxt('');return}
+  ROW=data;if(o.live)note('Alterações publicadas. Já estão no ar.');const h=new Date();stTxt((chgDirty()?'Rascunho salvo às ':'Salvo às ')+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0'));
   if(!bad){if(f.slug!==undefined||f.published!==undefined)slugMsg('Letras minúsculas, números e hífen (3 a 30 caracteres).','');uiPub()}
  }catch(e){stTxt('');slugMsg('Falha ao salvar. Confira a conexão e tente de novo.','err')}}
 const saveNow=o=>(saveQ=saveQ.then(()=>doSave(o)));
-function scheduleSave(){if(!sb||!USER||loading||!window.__ready||!document.body.classList.contains('edt'))return;clearTimeout(saveT);stTxt('Alterações pendentes…');saveT=setTimeout(()=>saveNow(),1600)}
+function scheduleSave(){if(!sb||!USER||loading||!window.__ready||!document.body.classList.contains('edt'))return;clearTimeout(saveT);PEND=true;uiChg();stTxt('Alterações pendentes…');saveT=setTimeout(()=>saveNow(),1600)}
 const _dp3=drawPage;drawPage=function(){_dp3.apply(this,arguments);scheduleSave()};
 let SLUGOK=null,SLUGV='',SLUGT=0,SLUGSEQ=0;
 const slugify=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
@@ -1055,6 +1066,7 @@ async function slugCheck(){const seq=++SLUGSEQ;const v=$('slug').value.trim();if
  else{SLUGOK=false;showSugs(f.filter(x=>x!==v).slice(0,4));slugMsg('Esse endereço não está disponível. Escolha outro ou use uma sugestão abaixo.','err')}}
 $('slug').oninput=e=>{const v=e.target.value.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');if(v!==e.target.value)e.target.value=v;slugMsg('Letras minúsculas, números e hífen (3 a 30 caracteres).','');SLUGOK=null;clearTimeout(SLUGT);SLUGT=setTimeout(slugCheck,450);scheduleSave()};
 const _dp4=drawPage;drawPage=function(){_dp4.apply(this,arguments);if(USER&&!$('slug').value.trim()){clearTimeout(SLUGT);SLUGT=setTimeout(slugCheck,900)}};
+$('pubChg').onclick=()=>{clearTimeout(saveT);saveNow({live:true})};
 $('pubBtn').onclick=async()=>{clearTimeout(saveT);const quer=!(ROW&&ROW.published);
  if(quer&&sb&&USER&&$('slug').value.trim()&&SLUGOK!==true){clearTimeout(SLUGT);await slugCheck()}
  if(quer&&SLUGOK===false&&$('slug').value.trim()===SLUGV&&SLUGV!==((ROW&&ROW.slug)||'')){slugMsg('Esse endereço não está disponível. Escolha outro ou use uma sugestão abaixo.','err');return}
@@ -1068,10 +1080,10 @@ async function loadMine(){if(!sb||!USER||loadedFor===USER.id)return;loadedFor=US
  loading=false;uiPub()}
 async function loadPublic(slug){
  const nf=()=>{document.body.innerHTML='<div class="nf"><h1>Página não encontrada</h1><p>Este endereço não existe ou ainda não foi publicado.</p><a href="/">Criar a minha página no Linkezito</a></div>'};
- try{const {data}=await sb.from('pages').select('plan,data,slug').eq('slug',slug).maybeSingle();
-  if(!data||!data.data||!data.data.p)return nf();
+ try{const {data}=await sb.from('pages').select('plan,pub_data,slug').eq('slug',slug).maybeSingle();
+  if(!data||!data.pub_data||!data.pub_data.p)return nf();
   document.body.classList.add('pub');document.body.classList.remove('vit','edt');
-  applySnap(data.data);S.plan=data.plan;loading=true;drawPage();loading=false;
+  applySnap(data.pub_data);S.plan=data.plan;loading=true;drawPage();loading=false;
   document.title=(S.data.name&&!/sua marca/i.test(S.data.name)?S.data.name:'Linkezito');
   document.body.style.setProperty('--pbg',S.colors.bg);
  }catch(e){nf()}}
