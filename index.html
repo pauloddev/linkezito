@@ -470,13 +470,14 @@ body.amo{overflow:hidden}
 .slugrow:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,51,153,.22)}
 .pubrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .pubrow .btn{min-height:48px}.pubrow .btn.off{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.sugs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.sugs:empty{display:none}.sugs small{color:var(--soft);font-size:13px;font-weight:700}.sugs button{border:1.5px solid var(--line);background:#131313;color:var(--ink);border-radius:99px;padding:8px 14px;min-height:36px;font:700 13px 'Manrope',sans-serif;cursor:pointer}.sugs button:hover,.sugs button:focus-visible{border-color:var(--brand);outline:none}
 #slugMsg.err{color:#ff8a8a}#slugMsg.ok{color:#7be0a4}#slugMsg a{color:#FFB02E}
 body.pub{background:var(--pbg,#fff)}
 body.pub .top,body.pub .ctrl,body.pub .mbar,body.pub .sheetbar,body.pub .qcol,body.pub .island,body.pub .status,body.pub .glare,body.pub .home,body.pub .sidebtn,body.pub #toast,body.pub .amod{display:none!important}
 body.pub .app{display:block;padding:0;max-width:none}
 body.pub .stage{display:block!important;position:static!important;width:auto!important;height:auto!important;flex:none!important;animation:none!important;border-radius:0!important;margin:0}
 body.pub .phone{transform:none!important;margin:0!important;width:auto!important;height:auto!important;max-width:none!important}
-body.pub .bezel{padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+body.pub .bezel{width:100%!important;max-width:520px!important;height:auto!important;margin:0 auto!important;padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
 body.pub .screen{height:auto!important;min-height:100vh;border-radius:0!important;max-width:520px;margin:0 auto}
 body.pub .scroll{height:auto!important;overflow:visible!important}
 .nf{max-width:420px;margin:18vh auto;padding:24px;text-align:center}.nf h1{font:800 30px 'Bricolage Grotesque',sans-serif;margin:0 0 10px}.nf p{color:var(--soft);margin:0 0 20px}.nf a{color:#FFB02E;font-weight:700}
@@ -491,6 +492,7 @@ body.pub .scroll{height:auto!important;overflow:visible!important}
     <div class="card ed" id="pubCard"><h2>Endereço da sua página</h2>
       <div class="slugrow"><span>linkezito.com.br/</span><input id="slug" maxlength="30" placeholder="nomedonegocio" autocapitalize="none" autocomplete="off" spellcheck="false" aria-label="Endereço da página"></div>
       <p class="hint" id="slugMsg">Letras minúsculas, números e hífen (3 a 30 caracteres).</p>
+      <div class="sugs" id="slugSugs" aria-live="polite"></div>
       <div class="pubrow"><button class="btn go" id="pubBtn" type="button">Publicar página</button><span class="hint" id="saveSt"></span></div><div class="subrow" id="subRow" hidden></div></div>
     <div class="head"><h1>Todos os seus links reunidos em um lugar só.</h1><p>Uma página bonita com seus serviços, preços e horários. Você monta em minutos e divulga em um link só.</p></div>
 
@@ -578,6 +580,7 @@ body.pub .scroll{height:auto!important;overflow:visible!important}
 <button class="abtn-g" id="aGoogle" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.300 0 11.700-2.100 15.600-5.700l-7.500-5.800c-2.100 1.400-4.800 2.300-8.100 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg><span id="aGoogleT">Criar conta com Google</span></button>
 <div class="aor">ou use seu e-mail</div>
 <form class="aform" id="aForm" novalidate>
+<div class="fld" id="aNameF"><label for="aName">Nome e sobrenome <span style="color:var(--soft);font-weight:500">(opcional)</span></label><input id="aName" type="text" autocomplete="name" placeholder="Ex.: Maria Silva" maxlength="60"></div>
 <div class="fld"><label for="aMail">E-mail</label><input id="aMail" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com" required></div>
 <div class="fld"><label for="aPass">Senha</label><div class="apw"><input id="aPass" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" minlength="8" required><button type="button" id="aEye" aria-label="Mostrar senha">Mostrar</button></div></div>
 <p class="amsg" id="aMsg" role="alert"></p>
@@ -887,6 +890,7 @@ function setMode(m){amode=m;const up=m==='up';
  $('aGoogleT').textContent=up?'Criar conta com Google':'Entrar com Google';
  $('aSubmit').textContent=up?'Criar conta e começar':'Entrar';
  $('aPass').autocomplete=up?'new-password':'current-password';
+ $('aNameF').style.display=up?'':'none';
  $('aSwap').innerHTML=up?'Já tem conta? <button type="button" data-m="in">Entrar</button>':'Ainda não tem conta? <button type="button" data-m="up">Criar conta</button>';
  amsg('')}
 function openAuth(m){if(USER&&!m){location.hash='editor';return}setMode(m||'up');$('amod').classList.add('on');document.body.classList.add('amo');setTimeout(()=>$('aMail').focus(),50)}
@@ -975,7 +979,7 @@ $('aForm').onsubmit=async ev=>{ev.preventDefault();amsg('');
  const bt=$('aSubmit');bt.disabled=true;
  try{
   if(demo){USER={email:em,demo:1};try{localStorage.setItem('lkz_demo_user',JSON.stringify(USER))}catch(e){}uiAuth();goEditor();return}
-  if(amode==='up'){const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+'/#editor'}});
+  if(amode==='up'){const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+'/#editor',data:{full_name:$('aName').value.trim().replace(/\s+/g,' ').slice(0,60)}}});
    if(error)amsg(ptErr(error.message),'err');
    else if(data.session)goEditor();
    else amsg('Enviamos um link de confirmação para '+em+'. Abra o e-mail para continuar.','ok')}
@@ -1010,12 +1014,12 @@ async function doSave(o){o=o||{};if(!sb||!USER||loading)return;stTxt('Salvando�
   if(await uploadImgs()){loading=true;drawPage();loading=false}
   const f={data:snapshot()};const sl=$('slug').value.trim();let bad=0;
   if(sl&&!SLUG_RE.test(sl)){bad=1;slugMsg('Use de 3 a 30 letras minúsculas, números ou hífen.','err');if(o.published){stTxt('');return}}
-  else if(sl!==((ROW&&ROW.slug)||''))f.slug=sl||null;
+  else if(sl!==((ROW&&ROW.slug)||'')){if(SLUGOK===false&&SLUGV===sl){bad=1;slugMsg('Esse endereço não está disponível. Escolha outro.','err');if(o.published){stTxt('');return}}else f.slug=sl||null}
   if(o.published!==undefined){if(o.published&&!sl&&!(ROW&&ROW.slug)){slugMsg('Escolha um endereço para publicar.','err');stTxt('');return}f.published=o.published}
   const q=ROW?sb.from('pages').update(f).eq('id',ROW.id):sb.from('pages').insert({user_id:USER.id,...f});
   const {data,error}=await q.select().single();
   if(error){const c=error.code||'';
-   if(c==='23505')slugMsg('Esse endereço já está em uso. Escolha outro.','err');
+   if(c==='23505'){slugMsg('Esse endereço já está em uso. Escolha outro.','err');slugCheck()}
    else if(c==='23514')slugMsg('Esse endereço não pode ser usado. Escolha outro.','err');
    else if(/assinatura_inativa/.test(error.message||''))slugMsg('Assine um plano para publicar a página.','err');
    else slugMsg('Não foi possível salvar. Tente de novo.','err');
@@ -1026,8 +1030,30 @@ async function doSave(o){o=o||{};if(!sb||!USER||loading)return;stTxt('Salvando�
 const saveNow=o=>(saveQ=saveQ.then(()=>doSave(o)));
 function scheduleSave(){if(!sb||!USER||loading||!window.__ready||!document.body.classList.contains('edt'))return;clearTimeout(saveT);stTxt('Alterações pendentes…');saveT=setTimeout(()=>saveNow(),1600)}
 const _dp3=drawPage;drawPage=function(){_dp3.apply(this,arguments);scheduleSave()};
-$('slug').oninput=e=>{const v=e.target.value.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');if(v!==e.target.value)e.target.value=v;slugMsg('Letras minúsculas, números e hífen (3 a 30 caracteres).','');scheduleSave()};
-$('pubBtn').onclick=()=>{clearTimeout(saveT);const quer=!(ROW&&ROW.published);
+let SLUGOK=null,SLUGV='',SLUGT=0,SLUGSEQ=0;
+const slugify=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+function slugCands(base){const b=slugify(base).slice(0,22).replace(/-+$/,'');const o=[];const add=x=>{x=slugify(x).slice(0,30).replace(/-+$/,'');if(SLUG_RE.test(x)&&!o.includes(x))o.push(x)};if(!b)return o;add(b);['oficial','online','studio','br','pb'].forEach(x=>add(b+'-'+x));for(let i=2;i<=9;i++)add(b+i);add('o-'+b);return o}
+function nameCands(full){const w=slugify(full).split('-').filter(Boolean);if(!w.length)return[];const f=w[0],l=w[w.length-1],o=[];const add=x=>{x=slugify(x).slice(0,30).replace(/-+$/,'');if(SLUG_RE.test(x)&&!o.includes(x))o.push(x)};
+ if(w.length>1){add(f+l);add(f+'-'+l);add(l+f);add(f[0]+l);add(f+l+'-oficial');add(f+l+'2')}else{add(f);add(f+'-oficial');add(f+'2')}return o}
+async function slugFree(list){try{const r=await sb.rpc('slugs_livres',{p_slugs:list});return r.error||!Array.isArray(r.data)?null:r.data}catch(e){return null}}
+function showSugs(list){const el=$('slugSugs');el.innerHTML='';if(!list.length)return;const t=document.createElement('small');t.textContent='Livres para você:';el.appendChild(t);list.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>{$('slug').value=x;$('slug').dispatchEvent(new Event('input'))};el.appendChild(b)})}
+async function slugCheck(){const seq=++SLUGSEQ;const v=$('slug').value.trim();if(!sb||!USER)return;
+ if(!v){SLUGOK=null;const d=S.data||{},bases=[],nm=String(d.name||''),ig=String(d.insta||'');if(nm&&!/SUA MARCA AQUI/i.test(nm))bases.push(nm);if(ig&&ig!=='seuinstagramaqui')bases.push(ig);
+  const mt=USER.user_metadata||{},full=String(mt.full_name||mt.name||'');const gr=bases.map(b=>slugCands(b).slice(0,5));if(full)gr.push(nameCands(full));
+  const c=[...new Set(gr.flat())].slice(0,24);
+  if(!c.length){showSugs([]);return}
+  const f=await slugFree(c);if(seq!==SLUGSEQ||f==null)return;const fs=new Set(f),gl=gr.map(g=>g.filter(x=>fs.has(x))),out=[];
+  for(let i=0;i<6;i++)gl.forEach(l=>{if(l[i]&&!out.includes(l[i])&&out.length<4)out.push(l[i])});showSugs(out);return}
+ if(!SLUG_RE.test(v)){SLUGOK=null;showSugs([]);return}
+ const f=await slugFree([v,...slugCands(v).filter(x=>x!==v)].slice(0,24));if(seq!==SLUGSEQ||f==null)return;
+ SLUGV=v;
+ if(f.includes(v)){SLUGOK=true;showSugs([]);slugMsg('Disponível: linkezito.com.br/'+v,'ok')}
+ else{SLUGOK=false;showSugs(f.filter(x=>x!==v).slice(0,4));slugMsg('Esse endereço não está disponível. Escolha outro ou use uma sugestão abaixo.','err')}}
+$('slug').oninput=e=>{const v=e.target.value.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');if(v!==e.target.value)e.target.value=v;slugMsg('Letras minúsculas, números e hífen (3 a 30 caracteres).','');SLUGOK=null;clearTimeout(SLUGT);SLUGT=setTimeout(slugCheck,450);scheduleSave()};
+const _dp4=drawPage;drawPage=function(){_dp4.apply(this,arguments);if(USER&&!$('slug').value.trim()){clearTimeout(SLUGT);SLUGT=setTimeout(slugCheck,900)}};
+$('pubBtn').onclick=async()=>{clearTimeout(saveT);const quer=!(ROW&&ROW.published);
+ if(quer&&sb&&USER&&$('slug').value.trim()&&SLUGOK!==true){clearTimeout(SLUGT);await slugCheck()}
+ if(quer&&SLUGOK===false&&$('slug').value.trim()===SLUGV&&SLUGV!==((ROW&&ROW.slug)||'')){slugMsg('Esse endereço não está disponível. Escolha outro ou use uma sugestão abaixo.','err');return}
  if(quer&&!demo&&!contaAtiva()){if(!$('slug').value.trim()&&!(ROW&&ROW.slug)){slugMsg('Escolha um endereço para publicar.','err');return}PENDPUB=true;openPay(S.plan);return}
  saveNow({published:quer})};
 async function loadMine(){if(!sb||!USER||loadedFor===USER.id)return;loadedFor=USER.id;loading=true;await loadConta();
