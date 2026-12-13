@@ -1,0 +1,4 @@
+Contact: mailto:contato@linkezito.com.br
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: pt, en
+Canonical: https://linkezito.com.br/.well-known/security.txt
