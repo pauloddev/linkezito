@@ -69,6 +69,37 @@ button,input,textarea{font-family:inherit}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
 
+
+/* ===== Galeria de demos (admin) ===== */
+#gal{display:none;position:fixed;inset:0;z-index:70;overflow:auto;background:var(--bg0);-webkit-overflow-scrolling:touch}
+body.gal #gal{display:block}body.gal{overflow:hidden}
+.gal-in{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
+.gal-h{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.gal-h h1{margin:0;font:800 30px 'Bricolage Grotesque',sans-serif}.gal-h p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.gal-ha{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gal-ha input{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:#101012;color:var(--ink);padding:0 16px;font:600 15px Manrope,sans-serif;width:230px;max-width:100%}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.gc-cover{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:116px;padding:16px;border:0;cursor:pointer;text-align:left;font:800 21px/1.15 'Bricolage Grotesque',sans-serif;word-break:break-word}
+.gc-cover i{display:block;width:44px;height:5px;border-radius:9px}
+.gc-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gc-l{font-size:14px;font-weight:700;word-break:break-all}.gc-l.no{color:var(--soft);font-weight:600}
+.gc-m{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--soft)}
+.chip{display:inline-block;border-radius:99px;padding:3px 10px;font:800 12px Manrope,sans-serif;border:1px solid var(--line);color:var(--soft)}
+.chip.on{color:#3ddc97;border-color:#3ddc9755;background:#3ddc9718}
+.gc-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.gc-a button{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:99px;min-height:38px;padding:0 14px;font:700 13px Manrope,sans-serif;cursor:pointer}
+.gc-a button.pri{background:var(--grad);border:0;color:#1a0b12;font-weight:800}
+.gc-a button.del{color:#ff8a8a;margin-left:auto}
+.gal-empty{border:1.5px dashed var(--line);border-radius:18px;padding:40px 20px;text-align:center;color:var(--soft)}.gal-empty b{display:block;color:var(--ink);font:800 20px 'Bricolage Grotesque',sans-serif;margin-bottom:6px}
+.gm{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;padding:16px}.gm[hidden]{display:none}
+.gm-box{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.gm-box h2{margin:0;font:800 22px 'Bricolage Grotesque',sans-serif}.gm-box label{font-size:13px;font-weight:700;color:var(--soft)}
+.gm-box input{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:#101012;color:var(--ink);padding:0 12px;font:600 16px Manrope,sans-serif;box-sizing:border-box}
+.gm-slug{display:flex;align-items:center;gap:0;border:1.5px solid var(--line);border-radius:12px;background:#101012;overflow:hidden}.gm-slug span{padding:0 0 0 12px;color:var(--soft);font-size:14px;white-space:nowrap}.gm-slug input{border:0;background:none;min-width:0;padding-left:2px}
+.gm-msg{min-height:20px;margin:0;font-size:13px;color:var(--soft)}.gm-msg.ok{color:#3ddc97}.gm-msg.err{color:#ff8a8a}
+.gm-act{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
 /* ===== VITRINE x ÁREA DO CLIENTE ===== */
 .edbar{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(255,51,153,.14),rgba(255,176,46,.07))}
 .edbar b{display:block;font:800 18px 'Bricolage Grotesque',sans-serif}.edbar span{font-size:13px;color:var(--soft)}
@@ -508,7 +539,7 @@ body.pub .scroll{height:auto!important;overflow:visible!important}
 <div class="app">
   <div class="ctrl">
     <div class="edbar"><div><b>Monte sua página</b><span>Escolha o layout, preencha seus dados e publique. Tudo salva sozinho.</span></div><a href="#" id="backHome">← Início</a></div>
-    <div class="card ed" id="cDemo" hidden><h2>Minhas páginas (conta demo)</h2><p class="hint">Crie uma página por cliente. Nada aqui é cobrado.</p><div class="demorow"><select id="pgSel" aria-label="Escolher página"></select><button class="btn alt" id="pgNew" type="button">+ Nova página</button><button class="btn quiet" id="pgDel" type="button">Excluir</button></div></div>
+    <div class="card ed" id="cDemo" hidden><div class="demorow"><button class="btn alt" id="pgBack" type="button">← Minhas demos</button><span id="pgCur" class="hint" style="margin:0"></span></div></div>
     <div class="card ed" id="pubCard"><h2>Último passo: endereço e publicação</h2>
       <div class="slugrow"><span>linkezito.com.br/</span><input id="slug" maxlength="30" placeholder="nomedonegocio" autocapitalize="none" autocomplete="off" spellcheck="false" aria-label="Endereço da página"></div>
       <p class="hint" id="slugMsg">Letras minúsculas, números e hífen (3 a 30 caracteres).</p>
@@ -592,6 +623,19 @@ body.pub .scroll{height:auto!important;overflow:visible!important}
 </div>
 
 <nav class="mbar" aria-label="Alternar entre editar e prévia"><button id="tabE" class="on" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Editar</button><button id="tabP" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Ver prévia</button></nav>
+<div id="gal" role="region" aria-label="Minhas demos"><div class="gal-in">
+ <header class="gal-h"><div><h1>Minhas demos</h1><p id="galCount"></p></div>
+ <div class="gal-ha"><input id="galQ" type="search" placeholder="Buscar por nome ou link" aria-label="Buscar demo" autocomplete="off"><button class="btn" id="galNew" type="button">+ Nova demo</button><button class="btn quiet" id="galOut" type="button">Sair da conta</button></div></header>
+ <div id="galList" class="gal-grid"></div>
+ <div id="galEmpty" class="gal-empty" hidden><b>Nenhuma demo ainda</b>Crie a primeira: escolha o link e preencha com os dados do cliente.</div>
+</div></div>
+<div id="galM" class="gm" hidden role="dialog" aria-modal="true" aria-labelledby="gmT"><div class="gm-box">
+ <h2 id="gmT">Nova demo</h2>
+ <div id="gmNameW"><label for="gmName">Nome do negócio (opcional)</label><input id="gmName" maxlength="60" autocomplete="off" placeholder="Ex.: Studio da Ana"></div>
+ <div><label for="gmSlug">Link da demo</label><div class="gm-slug"><span>linkezito.com.br/</span><input id="gmSlug" maxlength="30" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="studiodaana"></div></div>
+ <p class="gm-msg" id="gmMsg" aria-live="polite"></p>
+ <div class="gm-act"><button class="btn quiet" id="gmNo" type="button">Cancelar</button><button class="btn" id="gmOk" type="button">Criar demo</button></div>
+</div></div>
 <div id="toast" role="status"></div>
 
 <div class="amod" id="amod" role="dialog" aria-modal="true" aria-labelledby="aTitle"><div class="abox">
@@ -907,7 +951,12 @@ function drawQuick(){$('qName').value=S.data.name||'';$('qTag').value=S.data.tag
 $('qName').oninput=e=>{S.data.name=e.target.value;drawPage()};
 $('qTag').oninput=e=>{S.data.tagline=e.target.value;drawPage()};
 $('qAc').oninput=e=>{S.colors.ac=e.target.value;drawPage();drawColors()};
-function route(){let e=location.hash==='#editor';if(e&&!USER){history.replaceState('',document.title,location.pathname+location.search);e=false;setTimeout(()=>openAuth('in'),0)}document.body.classList.toggle('edt',e);document.body.classList.toggle('vit',!e);if(e)drawFields();else drawQuick();scrollTo(0,0)}
+function route(){const h=location.hash;let e=h==='#editor',g=h==='#demos';
+ if((e||g)&&!USER){history.replaceState('',document.title,location.pathname+location.search);e=g=false;setTimeout(()=>openAuth('in'),0)}
+ if(g&&CONTA&&!isAdmin()){g=false;e=true;history.replaceState('',document.title,location.pathname+location.search+'#editor')}
+ if(e&&isAdmin()&&!ROW){g=true;e=false;history.replaceState('',document.title,location.pathname+location.search+'#demos')}
+ document.body.classList.toggle('edt',e);document.body.classList.toggle('vit',!e);document.body.classList.toggle('gal',g);
+ if(g)drawGal();else if(e)drawFields();else drawQuick();scrollTo(0,0)}
 $('goEdit').onclick=()=>openAuth();
 $('backHome').onclick=ev=>{ev.preventDefault();history.pushState('',document.title,location.pathname+location.search);route()};
 addEventListener('hashchange',route);
@@ -1010,15 +1059,15 @@ function toastMsg(t){const x=$('toast');if(!x)return;x.innerHTML='<span>'+esc(t)
 function closeAcct(){const m=document.getElementById('acctMenu');if(m)m.remove()}
 function openAcct(){closeAcct();const b=$('tLogin'),r=b.getBoundingClientRect(),m=document.createElement('div');m.id='acctMenu';m.className='acctm';
  const ativa=contaAtiva();
- m.innerHTML='<div class="am-mail"></div><div class="am-plan">'+(ativa?'Plano '+planoNome(CONTA.plan)+' · até '+dBr(CONTA.plan_expires_at):'Sem assinatura ativa')+'</div>'+(ativa?'':'<button type="button" data-a="sub">Assinar</button>')+'<button type="button" data-a="ed">Abrir editor</button><button type="button" data-a="out" class="am-out">Sair da conta</button>';
+ m.innerHTML='<div class="am-mail"></div><div class="am-plan">'+(ativa?'Plano '+planoNome(CONTA.plan)+' · até '+dBr(CONTA.plan_expires_at):'Sem assinatura ativa')+'</div>'+(ativa?'':'<button type="button" data-a="sub">Assinar</button>')+'<button type="button" data-a="ed">'+(isAdmin()?'Minhas demos':'Abrir editor')+'</button><button type="button" data-a="out" class="am-out">Sair da conta</button>';
  m.querySelector('.am-mail').textContent=(USER&&USER.email)||'';
  m.style.top=(r.bottom+8)+'px';m.style.right=Math.max(8,innerWidth-r.right)+'px';document.body.appendChild(m);
- m.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='out'){closeAcct();signOut()}else if(a.dataset.a==='sub'){closeAcct();location.hash='editor';openPay(S.plan)}else{closeAcct();location.hash='editor'}}}
+ m.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='out'){closeAcct();signOut()}else if(a.dataset.a==='sub'){closeAcct();location.hash='editor';openPay(S.plan)}else{closeAcct();location.hash=isAdmin()?'demos':'editor'}}}
 document.addEventListener('mousedown',e=>{if(!e.target.closest('#acctMenu')&&!e.target.closest('#tLogin'))closeAcct()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAcct()});
 $('tPub').onclick=()=>{if(document.body.classList.contains('pv'))$('sheetX').click();const c=$('pubCard');c.scrollIntoView({behavior:'smooth',block:'center'});c.animate([{boxShadow:'0 0 0 0 rgba(255,51,153,.7)'},{boxShadow:'0 0 0 10px rgba(255,51,153,0)'}],{duration:900,iterations:2})};
 $('tLogin').onclick=()=>{if(USER){if(document.getElementById('acctMenu'))closeAcct();else openAcct();return}openAuth('in')};
-async function signOut(){if(sb)await sb.auth.signOut();USER=null;try{localStorage.removeItem('lkz_demo_user')}catch(e){}location.replace('/')}
+async function signOut(){try{sessionStorage.removeItem('lkz_open')}catch(e){}if(sb)await sb.auth.signOut();USER=null;try{localStorage.removeItem('lkz_demo_user')}catch(e){}location.replace('/')}
 $('aGoogle').onclick=async()=>{amsg('');
  if(demo){USER={email:'conta.google@teste',demo:1};try{localStorage.setItem('lkz_demo_user',JSON.stringify(USER))}catch(e){}uiAuth();goEditor();return}
  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/#editor'}});if(error)amsg(ptErr(error.message),'err')};
@@ -1119,9 +1168,7 @@ $('pubBtn').onclick=async()=>{clearTimeout(saveT);const quer=!(ROW&&ROW.publishe
  saveNow({published:quer})};
 const isAdmin=()=>!!(CONTA&&CONTA.is_admin);
 function pageLabel(p){return p.slug?('/'+p.slug):'(sem endereço ainda)'}
-function drawDemo(){const c=$('cDemo');if(!c)return;c.hidden=!isAdmin();if(!isAdmin())return;const sel=$('pgSel');sel.innerHTML='';
- PAGES.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=pageLabel(p)+(p.published?' · no ar':' · rascunho');if(ROW&&ROW.id===p.id)o.selected=true;sel.appendChild(o)});
- $('pgDel').hidden=!ROW}
+function drawDemo(){const c=$('cDemo');if(!c)return;c.hidden=!(isAdmin()&&ROW);if(c.hidden)return;$('pgCur').textContent=(ROW.slug?'linkezito.com.br/'+ROW.slug:'sem link ainda')+(ROW.published?' · no ar':' · rascunho')}
 function openPage(p){ROW=p||null;RAS=p?(DRAFTS[p.id]||null):null;loading=true;PEND=false;
  const sn=RAS||(ROW&&ROW.pub_data);if(sn&&sn.p)applySnap(sn);else applySnap({p:S.p,data:{},colors:PRESETS[S.p].pal[0]?{bg:PRESETS[S.p].pal[0][0],ink:PRESETS[S.p].pal[0][1],ac:PRESETS[S.p].pal[0][2]}:S.colors,imgs:{}});
  S.plan=contaAtiva()?CONTA.plan:'basic';$('slug').value=(ROW&&ROW.slug)||'';SLUGOK=null;
@@ -1131,19 +1178,80 @@ async function loadMine(){if(!sb||!USER||loadedFor===USER.id)return;loadedFor=US
   if(isAdmin()){
    const [pr,rs]=await Promise.all([sb.from('pages').select(PCOLS).eq('user_id',USER.id).order('updated_at',{ascending:false}),sb.from('rascunhos').select('page_id,data').eq('user_id',USER.id)]);
    PAGES=pr.data||[];DRAFTS={};(rs.data||[]).forEach(r=>{if(r.page_id)DRAFTS[r.page_id]=r.data});
-   loading=false;openPage(PAGES[0]||null);return}
+   loading=false;let lo=null;try{lo=sessionStorage.getItem('lkz_open')}catch(e){}const lp=PAGES.find(x=>x.id===lo);
+   if(location.hash==='#editor'&&lp)openPage(lp);else{openPage(null);if(location.hash==='#editor')history.replaceState('',document.title,location.pathname+location.search+'#demos')}
+   if(location.hash==='#editor'||location.hash==='#demos')route();return}
   const [pr,rs]=await Promise.all([sb.from('pages').select(PCOLS).eq('user_id',USER.id).maybeSingle(),sb.from('rascunhos').select('data').eq('user_id',USER.id).is('page_id',null).maybeSingle()]);const data=pr.data;ROW=data||null;RAS=(rs.data&&rs.data.data)||null;
   {const sn=RAS||(ROW&&ROW.pub_data);if(sn&&sn.p)applySnap(sn)}S.plan=contaAtiva()?CONTA.plan:(ROW?ROW.plan:'basic');
   $('slug').value=(ROW&&ROW.slug)||'';
   document.body.classList.contains('edt')?drawFields():0;drawAll()}catch(e){console.error('loadMine',e)}
  loading=false;uiPub()}
-$('pgSel').onchange=e=>{clearTimeout(saveT);const p=PAGES.find(x=>x.id===e.target.value);if(p)saveQ=saveQ.then(()=>openPage(p))};
-$('pgNew').onclick=async()=>{clearTimeout(saveT);await saveQ;const {data,error}=await sb.from('pages').insert({user_id:USER.id,slug:null,published:false}).select(PCOLS).single();
- if(error){console.error('nova',error);note('Não foi possível criar a página. Tente de novo.');return}
- PAGES.unshift(data);openPage(data);note('Página nova criada. Escolha o layout e preencha com os dados do cliente.')};
-$('pgDel').onclick=async()=>{if(!ROW)return;if(!confirm('Excluir esta página'+(ROW.slug?' ('+ROW.slug+')':'')+'? Ela sai do ar e não dá para desfazer.'))return;
- clearTimeout(saveT);await saveQ;const {error}=await sb.from('pages').delete().eq('id',ROW.id);if(error){note('Não foi possível excluir.');return}
- PAGES=PAGES.filter(x=>x.id!==ROW.id);delete DRAFTS[ROW.id];openPage(PAGES[0]||null)};
+/* ===== Galeria de demos (só conta admin) ===== */
+let GALQ='',GM=null,GMT=0,GMSEQ=0,GMOK=null,GMAUTO=true;
+const HEX=/^#[0-9a-f]{6}$/i;
+const dAgo=t=>{const m=Math.round((Date.now()-Date.parse(t))/6e4);if(!(m>=0))return'';if(m<1)return'agora';if(m<60)return'há '+m+' min';const h=Math.round(m/60);if(h<24)return'há '+h+' h';const d=Math.round(h/24);return d<30?'há '+d+(d===1?' dia':' dias'):dBr(t)};
+const snapOf=p=>DRAFTS[p.id]||p.pub_data||null;
+function galTitle(p){const sn=snapOf(p),n=sn&&sn.data&&String(sn.data.name||'').trim(),d0=sn&&PRESETS[sn.p]&&PRESETS[sn.p].d;return n&&!(d0&&n===d0.name)&&!/SUA MARCA AQUI/i.test(n)?n:'Sem nome ainda'}
+function galCard(p){const sn=snapOf(p),c=(sn&&sn.colors)||{},bg=HEX.test(c.bg)?c.bg:'#26262B',ink=HEX.test(c.ink)?c.ink:'#ffffff',ac=HEX.test(c.ac)?c.ac:'#FF3399',t=galTitle(p);
+ const d=document.createElement('div');d.className='gc';d.dataset.id=p.id;
+ const cv=document.createElement('button');cv.type='button';cv.className='gc-cover';cv.dataset.a='edit';cv.style.background=bg;cv.style.color=ink;cv.setAttribute('aria-label','Editar '+t);
+ cv.appendChild(document.createTextNode(t));const bar=document.createElement('i');bar.style.background=ac;cv.appendChild(bar);d.appendChild(cv);
+ const b=document.createElement('div');b.className='gc-b';
+ const l=document.createElement('div');l.className='gc-l'+(p.slug?'':' no');l.textContent=p.slug?'linkezito.com.br/'+p.slug:'Sem link ainda';b.appendChild(l);
+ const m=document.createElement('div');m.className='gc-m';const ch=document.createElement('span');ch.className='chip'+(p.published?' on':'');ch.textContent=p.published?'No ar':'Rascunho';m.appendChild(ch);
+ const ag=dAgo(p.updated_at);if(ag){const sm=document.createElement('small');sm.textContent='editada '+ag;m.appendChild(sm)}b.appendChild(m);
+ const a=document.createElement('div');a.className='gc-a';
+ const mk=(txt,act,cls)=>{const x=document.createElement('button');x.type='button';x.dataset.a=act;x.textContent=txt;if(cls)x.className=cls;a.appendChild(x)};
+ mk('Editar','edit','pri');if(p.published&&p.slug)mk('Abrir','open');if(p.slug)mk('Copiar link','copy');mk('Mudar link','link');mk('Excluir','del','del');
+ b.appendChild(a);d.appendChild(b);return d}
+function drawGal(){const list=$('galList');if(!list)return;list.innerHTML='';const q=GALQ.trim().toLowerCase();
+ PAGES.filter(p=>!q||(galTitle(p)+' '+(p.slug||'')).toLowerCase().includes(q)).forEach(p=>list.appendChild(galCard(p)));
+ $('galCount').textContent=PAGES.length?PAGES.length+(PAGES.length===1?' demo salva':' demos salvas'):(CONTA?'':'Carregando…');
+ $('galEmpty').hidden=!(CONTA&&!PAGES.length)}
+async function flushEd(){clearTimeout(saveT);if(PEND&&ROW&&USER)await saveNow();await saveQ}
+async function openGalPage(id,nm){const p=PAGES.find(x=>x.id===id);if(!p)return;await flushEd();openPage(p);try{sessionStorage.setItem('lkz_open',id)}catch(e){}
+ location.hash='editor';route();if(nm){S.data.name=nm;drawFields();drawAll();scheduleSave()}}
+$('pgBack').onclick=async()=>{await flushEd();try{sessionStorage.removeItem('lkz_open')}catch(e){}ROW=null;RAS=null;location.hash='demos';route()};
+$('galQ').oninput=e=>{GALQ=e.target.value;drawGal()};
+$('galOut').onclick=()=>signOut();
+$('galList').onclick=async e=>{const bt=e.target.closest('[data-a]');const card=e.target.closest('.gc');if(!bt||!card)return;const p=PAGES.find(x=>x.id===card.dataset.id);if(!p)return;const a=bt.dataset.a;
+ if(a==='edit')openGalPage(p.id);
+ else if(a==='open')window.open('/'+p.slug,'_blank','noopener');
+ else if(a==='copy'){const u='https://linkezito.com.br/'+p.slug;try{await navigator.clipboard.writeText(u);note('Link copiado: '+u)}catch(x){note(u)}}
+ else if(a==='link')openGM('link',p);
+ else if(a==='del'){if(!confirm('Excluir a demo "'+galTitle(p)+'"'+(p.slug?' (linkezito.com.br/'+p.slug+')':'')+'? Ela sai do ar e não dá para desfazer.'))return;
+  const {error}=await sb.from('pages').delete().eq('id',p.id);if(error){note('Não foi possível excluir. Tente de novo.');return}
+  PAGES=PAGES.filter(x=>x.id!==p.id);delete DRAFTS[p.id];if(ROW&&ROW.id===p.id){ROW=null;RAS=null}drawGal();note('Demo excluída.')}};
+function gmMsg(t,k){const m=$('gmMsg');m.textContent=t||'';m.className='gm-msg '+(k||'')}
+function openGM(mode,p){GM={mode,p};GMOK=null;GMAUTO=true;$('gmT').textContent=mode==='new'?'Nova demo':'Mudar o link';$('gmOk').textContent=mode==='new'?'Criar demo':'Salvar link';
+ $('gmNameW').hidden=mode!=='new';$('gmName').value='';$('gmSlug').value=mode==='link'?(p.slug||''):'';gmMsg(mode==='link'&&p.published?'Esta demo está no ar: o link antigo deixa de funcionar.':'','');
+ $('galM').hidden=false;setTimeout(()=>(mode==='new'?$('gmName'):$('gmSlug')).focus(),50)}
+function closeGM(){$('galM').hidden=true;GM=null}
+async function gmCheck(){const seq=++GMSEQ,v=$('gmSlug').value;GMOK=null;
+ if(!v){gmMsg('');return}if(!SLUG_RE.test(v)){gmMsg('Use de 3 a 30 letras minúsculas, números ou hífen.','err');return}
+ if(GM&&GM.mode==='link'&&GM.p.slug===v){GMOK=true;gmMsg('Este já é o link atual.','');return}
+ if(PAGES.some(x=>x.slug===v&&!(GM&&GM.p&&x.id===GM.p.id))){GMOK=false;gmMsg('Esse link já é de outra demo sua. Escolha outro.','err');return}
+ const f=await slugFree([v]);if(seq!==GMSEQ)return;if(f==null){gmMsg('Não deu para verificar agora. Tente de novo.','err');return}
+ GMOK=f.includes(v);gmMsg(GMOK?'Disponível: linkezito.com.br/'+v:'Esse link já está em uso. Escolha outro.',GMOK?'ok':'err')}
+$('gmSlug').oninput=e=>{const v=e.target.value.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');if(v!==e.target.value)e.target.value=v;GMAUTO=false;GMOK=null;clearTimeout(GMT);GMT=setTimeout(gmCheck,450)};
+$('gmName').oninput=e=>{if(!GMAUTO)return;const v=slugify(e.target.value).slice(0,30).replace(/-+$/,'');$('gmSlug').value=v.length>=3?v:'';GMOK=null;clearTimeout(GMT);GMT=setTimeout(gmCheck,450)};
+$('galNew').onclick=()=>openGM('new');
+$('gmNo').onclick=closeGM;
+$('galM').addEventListener('mousedown',e=>{if(e.target===$('galM'))closeGM()});
+$('galM').addEventListener('keydown',e=>{if(e.key==='Escape')closeGM();else if(e.key==='Enter')$('gmOk').click()});
+$('gmOk').onclick=async()=>{if(!GM)return;const v=$('gmSlug').value;clearTimeout(GMT);
+ if(!SLUG_RE.test(v)){gmMsg('Escolha um link com 3 a 30 letras minúsculas, números ou hífen.','err');return}
+ if(GMOK!==true)await gmCheck();if(GMOK!==true)return;
+ const g=GM,bt=$('gmOk');bt.disabled=true;
+ try{
+  if(g.mode==='new'){const {data,error}=await sb.from('pages').insert({user_id:USER.id,slug:v,published:false}).select(PCOLS).single();
+   if(error){gmMsg(error.code==='23505'?'Esse link acabou de ser usado. Escolha outro.':'Não foi possível criar. Tente de novo.','err');return}
+   const nm=$('gmName').value.trim();PAGES.unshift(data);closeGM();await openGalPage(data.id,nm)}
+  else{if(g.p.slug===v){closeGM();return}
+   const {data,error}=await sb.from('pages').update({slug:v}).eq('id',g.p.id).select(PCOLS).single();
+   if(error){gmMsg(error.code==='23505'?'Esse link já está em uso. Escolha outro.':'Não foi possível mudar o link. Tente de novo.','err');return}
+   const i=PAGES.findIndex(x=>x.id===data.id);if(i>=0)PAGES[i]=data;if(ROW&&ROW.id===data.id)ROW=data;closeGM();drawGal();note('Link alterado: linkezito.com.br/'+v)}
+ }finally{bt.disabled=false}};
 async function loadPublic(slug){
  const nf=()=>{{const m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.appendChild(m);document.title='Página não encontrada | Linkezito'}document.body.innerHTML='<div class="nf"><h1>Página não encontrada</h1><p>Este endereço não existe ou ainda não foi publicado.</p><a href="/">Criar a minha página no Linkezito</a></div>'};
  try{const {data}=await sb.from('pages').select('plan,pub_data,slug').eq('slug',slug).maybeSingle();
@@ -1156,7 +1264,7 @@ async function loadPublic(slug){
  const im=S.imgs&&(S.imgs.logo||S.imgs.hero||S.imgs.cover);if(im&&/^https:/.test(im))set('meta[property="og:image"]','content',im)}catch(e){}
   document.body.style.setProperty('--pbg',S.colors.bg);
  }catch(e){nf()}}
-if(!(location.hash==="#editor"&&!demo&&!PUBM))route();uiAuth();initAuth();
+if(!((location.hash==="#editor"||location.hash==="#demos")&&!demo&&!PUBM))route();uiAuth();initAuth();
 
 window.__ready=1;
 </script>
