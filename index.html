@@ -105,7 +105,7 @@ body.gal #gal{display:block}body.gal{overflow:hidden}
 .edbar b{display:block;font:800 18px 'Bricolage Grotesque',sans-serif}.edbar span{font-size:13px;color:var(--soft)}
 .edbar a{color:#fff;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid var(--line);border-radius:99px;padding:9px 16px}
 body.edt .edbar{display:flex}body.edt .head,body.edt .quick{display:none}
-body.edt .ctrl>.edbar{order:0}body.edt #cDemo{order:0}.demorow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.demorow select{flex:1 1 200px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#101012;color:var(--ink);padding:0 12px;font:600 15px Manrope,sans-serif}body.edt #cLay{order:1}body.edt #cDat{order:2}body.edt #cFo{order:3}body.edt #cLk{order:4}body.edt #cCo{order:5}body.edt #cPr{order:6}body.edt #cAg{order:7}body.edt #cPlans{order:8}body.edt #pubCard{order:9}
+body.edt .ctrl>.edbar{order:0}body.edt #cDemo{order:0}body.adm #cPlans{display:none}.demorow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.demorow select{flex:1 1 200px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#101012;color:var(--ink);padding:0 12px;font:600 15px Manrope,sans-serif}body.edt #cLay{order:1}body.edt #cDat{order:2}body.edt #cFo{order:3}body.edt #cLk{order:4}body.edt #cCo{order:5}body.edt #cPr{order:6}body.edt #cAg{order:7}body.edt #cPlans{order:8}body.edt #pubCard{order:9}
 .fg{grid-column:1/-1;margin:14px 0 -2px;font:800 14px 'Bricolage Grotesque',sans-serif;color:var(--soft)}.fg:first-child{margin-top:0}
 .btn.quiet{background:none;box-shadow:none;color:var(--soft);text-decoration:underline;padding:10px 12px}
 .tpub{display:none;margin-right:8px;border:0;border-radius:99px;padding:9px 18px;min-height:40px;background:var(--grad);color:#1a0b12;font:800 14px 'Bricolage Grotesque',sans-serif;cursor:pointer}body.edt .tpub{display:inline-flex;align-items:center}
@@ -539,7 +539,7 @@ body.pub .scroll{height:auto!important;overflow:visible!important}
 <div class="app">
   <div class="ctrl">
     <div class="edbar"><div><b>Monte sua página</b><span>Escolha o layout, preencha seus dados e publique. Tudo salva sozinho.</span></div><a href="#" id="backHome">← Início</a></div>
-    <div class="card ed" id="cDemo" hidden><div class="demorow"><button class="btn alt" id="pgBack" type="button">← Minhas demos</button><span id="pgCur" class="hint" style="margin:0"></span></div></div>
+    <div class="card ed" id="cDemo" hidden><div class="demorow"><button class="btn alt" id="pgBack" type="button">← Minhas demos</button><span id="pgCur" class="hint" style="margin:0"></span><span class="hint" style="margin:0;flex-basis:100%">Conta demo: todos os recursos do plano Negócio estão liberados.</span></div></div>
     <div class="card ed" id="pubCard"><h2>Último passo: endereço e publicação</h2>
       <div class="slugrow"><span>linkezito.com.br/</span><input id="slug" maxlength="30" placeholder="nomedonegocio" autocapitalize="none" autocomplete="off" spellcheck="false" aria-label="Endereço da página"></div>
       <p class="hint" id="slugMsg">Letras minúsculas, números e hífen (3 a 30 caracteres).</p>
@@ -771,7 +771,7 @@ function fixInk(){const P=PRESETS[S.p],bg=S.colors.bg,ok=new Set([...P.pal.slice
  const cand=[S.colors.ink,...P.pal.map(c=>c[1]),'#161616','#FFFFFF'].filter(x=>rk()>=2||ok.has(String(x).toLowerCase()));
  S.colors.ink=cand.find(x=>cr(x,bg)>=4.5)||onc(bg)}
 function clampColors(){fixInk()}
-function setPlan(k){S.plan=k;if(rk()<2)clampColors();drawAll()}
+function setPlan(k){if(isAdmin())return;S.plan=k;if(rk()<2)clampColors();drawAll()}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)setPlan(g.dataset.go)});
 function setPreset(k){S.p=k;S.data={...PRESETS[k].d};const p=PRESETS[k].pal[0];S.colors={bg:p[0],ink:p[1],ac:p[2]};$('scroll').scrollTop=0;drawAll()}
 
@@ -1175,7 +1175,7 @@ $('pubBtn').onclick=async()=>{clearTimeout(saveT);const quer=!(ROW&&ROW.publishe
  saveNow({published:quer})};
 const isAdmin=()=>!!(CONTA&&CONTA.is_admin);
 function pageLabel(p){return p.slug?('/'+p.slug):'(sem endereço ainda)'}
-function drawDemo(){const c=$('cDemo');if(!c)return;c.hidden=!(isAdmin()&&ROW);if(c.hidden)return;$('pgCur').textContent=(ROW.slug?'linkezito.com.br/'+ROW.slug:'sem link ainda')+(ROW.published?' · no ar':' · rascunho')}
+function drawDemo(){document.body.classList.toggle('adm',isAdmin());const c=$('cDemo');if(!c)return;c.hidden=!(isAdmin()&&ROW);if(c.hidden)return;$('pgCur').textContent=(ROW.slug?'linkezito.com.br/'+ROW.slug:'sem link ainda')+(ROW.published?' · no ar':' · rascunho')}
 function openPage(p){ROW=p||null;RAS=p?(DRAFTS[p.id]||null):null;loading=true;PEND=false;
  const sn=RAS||(ROW&&ROW.pub_data);if(sn&&sn.p)applySnap(sn);else applySnap({p:S.p,data:{},colors:PRESETS[S.p].pal[0]?{bg:PRESETS[S.p].pal[0][0],ink:PRESETS[S.p].pal[0][1],ac:PRESETS[S.p].pal[0][2]}:S.colors,imgs:{}});
  S.plan=contaAtiva()?CONTA.plan:'basic';$('slug').value=(ROW&&ROW.slug)||'';SLUGOK=null;
