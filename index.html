@@ -74,7 +74,7 @@ button,input,textarea{font-family:inherit}
 .edbar b{display:block;font:800 18px 'Bricolage Grotesque',sans-serif}.edbar span{font-size:13px;color:var(--soft)}
 .edbar a{color:#fff;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid var(--line);border-radius:99px;padding:9px 16px}
 body.edt .edbar{display:flex}body.edt .head,body.edt .quick{display:none}
-body.edt .ctrl>.edbar{order:0}body.edt #cLay{order:1}body.edt #cDat{order:2}body.edt #cFo{order:3}body.edt #cLk{order:4}body.edt #cCo{order:5}body.edt #cPr{order:6}body.edt #cAg{order:7}body.edt #cPlans{order:8}body.edt #pubCard{order:9}
+body.edt .ctrl>.edbar{order:0}body.edt #cDemo{order:0}.demorow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.demorow select{flex:1 1 200px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:#101012;color:var(--ink);padding:0 12px;font:600 15px Manrope,sans-serif}body.edt #cLay{order:1}body.edt #cDat{order:2}body.edt #cFo{order:3}body.edt #cLk{order:4}body.edt #cCo{order:5}body.edt #cPr{order:6}body.edt #cAg{order:7}body.edt #cPlans{order:8}body.edt #pubCard{order:9}
 .fg{grid-column:1/-1;margin:14px 0 -2px;font:800 14px 'Bricolage Grotesque',sans-serif;color:var(--soft)}.fg:first-child{margin-top:0}
 .btn.quiet{background:none;box-shadow:none;color:var(--soft);text-decoration:underline;padding:10px 12px}
 .tpub{display:none;margin-right:8px;border:0;border-radius:99px;padding:9px 18px;min-height:40px;background:var(--grad);color:#1a0b12;font:800 14px 'Bricolage Grotesque',sans-serif;cursor:pointer}body.edt .tpub{display:inline-flex;align-items:center}
@@ -508,6 +508,7 @@ body.pub .scroll{height:auto!important;overflow:visible!important}
 <div class="app">
   <div class="ctrl">
     <div class="edbar"><div><b>Monte sua página</b><span>Escolha o layout, preencha seus dados e publique. Tudo salva sozinho.</span></div><a href="#" id="backHome">← Início</a></div>
+    <div class="card ed" id="cDemo" hidden><h2>Minhas páginas (conta demo)</h2><p class="hint">Crie uma página por cliente. Nada aqui é cobrado.</p><div class="demorow"><select id="pgSel" aria-label="Escolher página"></select><button class="btn alt" id="pgNew" type="button">+ Nova página</button><button class="btn quiet" id="pgDel" type="button">Excluir</button></div></div>
     <div class="card ed" id="pubCard"><h2>Último passo: endereço e publicação</h2>
       <div class="slugrow"><span>linkezito.com.br/</span><input id="slug" maxlength="30" placeholder="nomedonegocio" autocapitalize="none" autocomplete="off" spellcheck="false" aria-label="Endereço da página"></div>
       <p class="hint" id="slugMsg">Letras minúsculas, números e hífen (3 a 30 caracteres).</p>
@@ -1038,7 +1039,7 @@ $('aForm').onsubmit=async ev=>{ev.preventDefault();amsg('');
 
 /* ===== Salvar, publicar e página pública ===== */
 const PCOLS='id,user_id,slug,plan,published,pub_data';
-let ROW=null,RAS=null,loadedFor=null,loading=false,saveT=null,saveQ=Promise.resolve(),PEND=false;
+let PAGES=[],DRAFTS={},ROW=null,RAS=null,loadedFor=null,loading=false,saveT=null,saveQ=Promise.resolve(),PEND=false;
 function chgDirty(){return !!(ROW&&ROW.published&&(PEND||JSON.stringify(RAS)!==JSON.stringify(ROW.pub_data)))}
 function uiChg(){const d=chgDirty(),b=$('pubChg'),n=$('chgNote');if(b)b.hidden=!d;if(n)n.hidden=!d}
 const PUBM=location.pathname.match(/^\/([a-z0-9][a-z0-9-]{2,29})\/?$/);
@@ -1070,9 +1071,9 @@ async function doSave(o){o=o||{};if(!sb||!USER||loading)return;stTxt('Salvando�
   if(sl&&!SLUG_RE.test(sl)){bad=1;slugMsg('Use de 3 a 30 letras minúsculas, números ou hífen.','err');if(live){PEND=true;stTxt('');return}}
   else if(sl!==((ROW&&ROW.slug)||'')){if(SLUGOK===false&&SLUGV===sl){bad=1;slugMsg('Esse endereço não está disponível. Escolha outro.','err');if(live){PEND=true;stTxt('');return}}else f.slug=sl||null}
   if(o.published!==undefined){if(o.published&&!sl&&!(ROW&&ROW.slug)){slugMsg('Escolha um endereço para publicar.','err');PEND=true;stTxt('');return}f.published=o.published}
-  const rr=await sb.from('rascunhos').upsert({user_id:USER.id,data:dt},{onConflict:'user_id'}).select('data').single();
+  const rr=await sb.from('rascunhos').upsert({user_id:USER.id,page_id:(isAdmin()&&ROW)?ROW.id:null,data:dt},{onConflict:'user_id,page_id'}).select('data').single();
   if(rr.error){const er=rr.error;if(/limite_(fotos|capa)/.test(er.message||''))note('Seu plano não comporta essas fotos. Remova algumas ou mude de plano.');else slugMsg('Não foi possível salvar. Tente de novo.','err');console.error('rascunho',er);PEND=true;uiChg();stTxt('');return}
-  RAS=rr.data.data;
+  RAS=rr.data.data;if(ROW)DRAFTS[ROW.id]=RAS;
   let data=ROW,error=null;
   if(Object.keys(f).length&&(ROW||f.slug||f.published)){const q=ROW?sb.from('pages').update(f).eq('id',ROW.id):sb.from('pages').insert({user_id:USER.id,...f});const r=await q.select(PCOLS).single();data=r.data;error=r.error}
   if(error){const c=error.code||'';
@@ -1082,7 +1083,7 @@ async function doSave(o){o=o||{};if(!sb||!USER||loading)return;stTxt('Salvando�
    else if(/limite_(fotos|capa)/.test(error.message||''))note('Seu plano não comporta essas fotos. Remova algumas ou mude de plano.');
    else slugMsg('Não foi possível salvar. Tente de novo.','err');
    PEND=true;uiChg();stTxt('');return}
-  ROW=data;if(o.live)note('Alterações publicadas. Já estão no ar.');const h=new Date();stTxt((chgDirty()?'Rascunho salvo às ':'Salvo às ')+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0'));
+  ROW=data;if(ROW){const i=PAGES.findIndex(x=>x.id===ROW.id);if(i>=0)PAGES[i]=ROW;else if(isAdmin())PAGES.unshift(ROW);if(isAdmin())RAS&&(DRAFTS[ROW.id]=RAS);drawDemo()}if(o.live)note('Alterações publicadas. Já estão no ar.');const h=new Date();stTxt((chgDirty()?'Rascunho salvo às ':'Salvo às ')+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0'));
   if(!bad){if(f.slug!==undefined||f.published!==undefined)slugMsg('Letras minúsculas, números e hífen (3 a 30 caracteres).','');uiPub()}
  }catch(e){console.error('save',e);PEND=true;uiChg();stTxt('');slugMsg('Falha ao salvar. Confira a conexão e tente de novo.','err')}}
 const saveNow=o=>(saveQ=saveQ.then(()=>doSave(o)));
@@ -1116,12 +1117,33 @@ $('pubBtn').onclick=async()=>{clearTimeout(saveT);const quer=!(ROW&&ROW.publishe
  if(quer&&SLUGOK===false&&$('slug').value.trim()===SLUGV&&SLUGV!==((ROW&&ROW.slug)||'')){slugMsg('Esse endereço não está disponível. Escolha outro ou use uma sugestão abaixo.','err');return}
  if(quer&&!demo&&!contaAtiva()){if(!$('slug').value.trim()&&!(ROW&&ROW.slug)){slugMsg('Escolha um endereço para publicar.','err');return}PENDPUB=true;openPay(S.plan);return}
  saveNow({published:quer})};
+const isAdmin=()=>!!(CONTA&&CONTA.is_admin);
+function pageLabel(p){return p.slug?('/'+p.slug):'(sem endereço ainda)'}
+function drawDemo(){const c=$('cDemo');if(!c)return;c.hidden=!isAdmin();if(!isAdmin())return;const sel=$('pgSel');sel.innerHTML='';
+ PAGES.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=pageLabel(p)+(p.published?' · no ar':' · rascunho');if(ROW&&ROW.id===p.id)o.selected=true;sel.appendChild(o)});
+ $('pgDel').hidden=!ROW}
+function openPage(p){ROW=p||null;RAS=p?(DRAFTS[p.id]||null):null;loading=true;PEND=false;
+ const sn=RAS||(ROW&&ROW.pub_data);if(sn&&sn.p)applySnap(sn);else applySnap({p:S.p,data:{},colors:PRESETS[S.p].pal[0]?{bg:PRESETS[S.p].pal[0][0],ink:PRESETS[S.p].pal[0][1],ac:PRESETS[S.p].pal[0][2]}:S.colors,imgs:{}});
+ S.plan=contaAtiva()?CONTA.plan:'basic';$('slug').value=(ROW&&ROW.slug)||'';SLUGOK=null;
+ document.body.classList.contains('edt')?drawFields():0;drawAll();loading=false;uiPub();drawDemo()}
 async function loadMine(){if(!sb||!USER||loadedFor===USER.id)return;loadedFor=USER.id;loading=true;await loadConta();
- try{const [pr,rs]=await Promise.all([sb.from('pages').select(PCOLS).eq('user_id',USER.id).maybeSingle(),sb.from('rascunhos').select('data').eq('user_id',USER.id).maybeSingle()]);const data=pr.data;ROW=data||null;RAS=(rs.data&&rs.data.data)||null;
+ try{
+  if(isAdmin()){
+   const [pr,rs]=await Promise.all([sb.from('pages').select(PCOLS).eq('user_id',USER.id).order('updated_at',{ascending:false}),sb.from('rascunhos').select('page_id,data').eq('user_id',USER.id)]);
+   PAGES=pr.data||[];DRAFTS={};(rs.data||[]).forEach(r=>{if(r.page_id)DRAFTS[r.page_id]=r.data});
+   loading=false;openPage(PAGES[0]||null);return}
+  const [pr,rs]=await Promise.all([sb.from('pages').select(PCOLS).eq('user_id',USER.id).maybeSingle(),sb.from('rascunhos').select('data').eq('user_id',USER.id).is('page_id',null).maybeSingle()]);const data=pr.data;ROW=data||null;RAS=(rs.data&&rs.data.data)||null;
   {const sn=RAS||(ROW&&ROW.pub_data);if(sn&&sn.p)applySnap(sn)}S.plan=contaAtiva()?CONTA.plan:(ROW?ROW.plan:'basic');
   $('slug').value=(ROW&&ROW.slug)||'';
-  document.body.classList.contains('edt')?drawFields():0;drawAll()}catch(e){}
+  document.body.classList.contains('edt')?drawFields():0;drawAll()}catch(e){console.error('loadMine',e)}
  loading=false;uiPub()}
+$('pgSel').onchange=e=>{clearTimeout(saveT);const p=PAGES.find(x=>x.id===e.target.value);if(p)saveQ=saveQ.then(()=>openPage(p))};
+$('pgNew').onclick=async()=>{clearTimeout(saveT);await saveQ;const {data,error}=await sb.from('pages').insert({user_id:USER.id,slug:null,published:false}).select(PCOLS).single();
+ if(error){console.error('nova',error);note('Não foi possível criar a página. Tente de novo.');return}
+ PAGES.unshift(data);openPage(data);note('Página nova criada. Escolha o layout e preencha com os dados do cliente.')};
+$('pgDel').onclick=async()=>{if(!ROW)return;if(!confirm('Excluir esta página'+(ROW.slug?' ('+ROW.slug+')':'')+'? Ela sai do ar e não dá para desfazer.'))return;
+ clearTimeout(saveT);await saveQ;const {error}=await sb.from('pages').delete().eq('id',ROW.id);if(error){note('Não foi possível excluir.');return}
+ PAGES=PAGES.filter(x=>x.id!==ROW.id);delete DRAFTS[ROW.id];openPage(PAGES[0]||null)};
 async function loadPublic(slug){
  const nf=()=>{{const m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.appendChild(m);document.title='Página não encontrada | Linkezito'}document.body.innerHTML='<div class="nf"><h1>Página não encontrada</h1><p>Este endereço não existe ou ainda não foi publicado.</p><a href="/">Criar a minha página no Linkezito</a></div>'};
  try{const {data}=await sb.from('pages').select('plan,pub_data,slug').eq('slug',slug).maybeSingle();
