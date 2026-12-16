@@ -925,7 +925,7 @@ const top=$('scroll').scrollTop;const d0=document.querySelector('#page .agd');co
 $('page').style.background=rk()>=3&&S.bgm==='grad'?`linear-gradient(180deg,${c.bg} 0%,color-mix(in srgb,${c.ac} 22%,${c.bg}) 100%)`:'';
 $('page').innerHTML=renderPage();
 if(rk()<2)$('page').querySelectorAll('[data-pro="vid"]').forEach(e=>e.remove());
-{const vs=vidSec();if(vs){const fe=$('page').firstElementChild;if(fe)fe.insertAdjacentHTML('beforeend',vs)}}
+{const vs=vidSec();if(vs){const fe=$('page').firstElementChild;if(fe){const g=[...fe.querySelectorAll('section')].find(x=>{const h=x.querySelector('h2');return h&&/portf|galeria/i.test(h.textContent)});if(g)g.insertAdjacentHTML('beforebegin',vs);else fe.insertAdjacentHTML('beforeend',vs)}}}
 if(document.body.classList.contains('pub'))cleanPub();try{initVc()}catch(e){console.error(e)}
 if(rk()<3)$('page').firstElementChild.insertAdjacentHTML('beforeend','<div class="lkz">Feito com <b>Linkezito</b></div>');
 $('scroll').scrollTop=top;const d1=document.querySelector('#page .agd');if(d1)d1.scrollLeft=dl;
