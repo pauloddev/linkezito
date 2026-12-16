@@ -147,6 +147,7 @@ body:not(.pub) .pg [data-slot]{cursor:pointer}body:not(.pub) .pg .ph[data-slot]{
 .pg .b.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .strip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
+.vds{padding:22px 22px 8px;color:var(--ink)}.vds h2{margin:0 0 12px;font:600 24px var(--f1)}.vds .vl{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.vds .vl::-webkit-scrollbar{display:none}.vx{flex:0 0 150px;height:266px;border-radius:16px;position:relative;overflow:hidden;background:#0003}.vx video{width:100%;height:100%;object-fit:cover;display:block;background:#000}.vx.ph{display:flex;align-items:center;justify-content:center;text-align:center;font:700 13px var(--f2);color:var(--ink);opacity:.75;border:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent);cursor:pointer;background:transparent}.vdel{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font:700 16px/1 sans-serif;cursor:pointer;z-index:2}
 .vt{flex:0 0 112px;height:199px;border-radius:16px;position:relative;overflow:hidden}
 .vt .im{height:100%}
 .vt .pl{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:rgba(255,255,255,.88);color:#222;display:flex;align-items:center;justify-content:center}
@@ -585,9 +586,9 @@ body.pub .scroll{height:auto!important;overflow:visible!important}
 
     <div class="card ed" id="cFo"><h2><b>3</b>Fotos</h2>
       <p class="hint">As fotos são cortadas na mesma proporção, sem distorcer. Dica: toque direto nas molduras da prévia para adicionar ou trocar.</p>
-      <div class="row"><label class="btn alt">Logo<input id="fLogo" type="file" accept="image/*,.heic,.heif,.avif,.jfif,.webp,.bmp,.gif,.tif,.tiff" hidden></label><button class="btn alt" id="bCover">Capa<i class="tag">Pro</i></button><input id="fCover" type="file" accept="image/*,.heic,.heif,.avif,.jfif,.webp,.bmp,.gif,.tif,.tiff" hidden><label class="btn alt">Foto principal<input id="fHero" type="file" accept="image/*,.heic,.heif,.avif,.jfif,.webp,.bmp,.gif,.tif,.tiff" hidden></label><label class="btn alt">Galeria<input id="fGal" type="file" accept="image/*,.heic,.heif,.avif,.jfif,.webp,.bmp,.gif,.tif,.tiff" multiple hidden></label><button class="btn quiet" id="fClear">Limpar fotos</button></div>
+      <div class="row"><label class="btn alt">Logo<input id="fLogo" type="file" accept="image/*,.heic,.heif,.avif,.jfif,.webp,.bmp,.gif,.tif,.tiff" hidden></label><button class="btn alt" id="bCover">Capa<i class="tag">Pro</i></button><input id="fCover" type="file" accept="image/*,.heic,.heif,.avif,.jfif,.webp,.bmp,.gif,.tif,.tiff" hidden><label class="btn alt">Foto principal<input id="fHero" type="file" accept="image/*,.heic,.heif,.avif,.jfif,.webp,.bmp,.gif,.tif,.tiff" hidden></label><label class="btn alt">Galeria<input id="fGal" type="file" accept="image/*,.heic,.heif,.avif,.jfif,.webp,.bmp,.gif,.tif,.tiff" multiple hidden></label><button class="btn alt" id="bVid" type="button">Vídeos<i class="tag">Pro</i></button><input id="fVid" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.mov,.webm,.m4v" multiple hidden><button class="btn quiet" id="fClear">Limpar fotos</button></div>
       <p class="hint" id="gCnt" style="font-weight:700"></p>
-      <p class="hint">Logo: redondo, em todos os planos. Capa atrás do logo: a partir do Pro. Galeria: até 4 fotos no Básico e 8 no Pro e no Negócio.</p>
+      <p class="hint">Logo: redondo, em todos os planos. Capa atrás do logo: a partir do Pro. Galeria: Básico 4 fotos; Pro 4 fotos e 4 vídeos; Negócio 8 fotos e 8 vídeos.</p>
     </div>
 
     <div class="card ed gate" id="cPr"><h2><b>6</b>Serviços e preços<i class="tag">Negócio</i></h2>
@@ -733,13 +734,13 @@ bar:{n:'Barbearia',who:'Barbearias, barbeiros e salões masculinos',f1:"'Alfa Sl
 
 const FIELDS=[['name','Nome do negócio'],['tagline','Frase de destaque (dica: *palavra* ganha cor)',1],['bio','Apresentação',1,'ta'],['cta','Texto do botão principal'],['local','Cidade ou profissão'],['whats','WhatsApp (com DDD)'],['insta','Instagram (sem @)'],['email','E-mail'],['address','Endereço',1],['maps','Link do Google Maps (opcional)',1],['hours','Horário de atendimento',1],['services','Serviços (um por linha)',1,'ta']];
 
-let S={p:'bel',data:{},colors:{},imgs:{hero:'',g:[],logo:'',cover:''},links:[{n:'Nome do link',u:'seulink.com.br'},{n:'Outro link',u:'seuoutrolink.com.br'}],plan:'biz',font:'',bt:'',bgm:'solid',showPrices:true,
+let S={p:'bel',data:{},colors:{},imgs:{hero:'',g:[],logo:'',cover:'',v:[]},links:[{n:'Nome do link',u:'seulink.com.br'},{n:'Outro link',u:'seuoutrolink.com.br'}],plan:'biz',font:'',bt:'',bgm:'solid',showPrices:true,
  prices:[{n:'Serviço 1',v:'R$ 00,00'},{n:'Serviço 2',v:'R$ 00,00'},{n:'Serviço 3',v:'R$ 00,00'},{n:'Serviço 4',v:'R$ 00,00'},{n:'Serviço 5',v:'R$ 00,00'}],
  ag:{on:true,days:[0,1,1,1,1,1,1],dur:60,turns:{m:{on:true,a:'09:00',b:'12:00'},t:{on:true,a:'14:00',b:'18:00'},n:{on:false,a:'18:30',b:'21:00'}},sel:{d:'',t:'',s:''}}};
 const PLAN={basic:{r:1,n:'Básico',p:'9,90',t:'Para começar'},pro:{r:2,n:'Pro',p:'19,90',t:'Para se destacar'},biz:{r:3,n:'Negócio',p:'39,90',t:'Para vender e agendar'}};
 const INC={basic:['Todos os 8 layouts','Cor de fundo e de destaque livres, mais 2 paletas sugeridas','Logo ou foto de perfil redonda','Galeria de até 4 fotos','Selo “Feito com Linkezito” no rodapé'],
- pro:['Tudo do Básico','4 paletas e cor do texto livre','3 opções de fonte e 3 formatos de botão','Foto de capa atrás do logo','Galeria de até 8 fotos','Selo “Feito com Linkezito” no rodapé'],
- biz:['Tudo do Pro','Sem o selo da Linkezito no rodapé','Agendamento: você define dias, turnos e horários','Tabela de até 15 serviços com preços','Fundo da página em degradê']};
+ pro:['Tudo do Básico','4 paletas e cor do texto livre','3 opções de fonte e 3 formatos de botão','Foto de capa atrás do logo','Galeria de até 4 fotos e 4 vídeos','Selo “Feito com Linkezito” no rodapé'],
+ biz:['Tudo do Pro','Galeria de até 8 fotos e 8 vídeos','Sem o selo da Linkezito no rodapé','Agendamento: você define dias, turnos e horários','Tabela de até 15 serviços com preços','Fundo da página em degradê']};
 const FONTS={classica:["'Cormorant Garamond',serif","'Manrope',sans-serif"],moderna:["'Bricolage Grotesque',sans-serif","'Manrope',sans-serif"],elegante:["'DM Serif Display',serif","'DM Sans',sans-serif"]};
 const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];const TN={m:'Manhã',t:'Tarde',n:'Noite'};
 var ADM=false;const rk=()=>PLAN[S.plan].r;
@@ -780,9 +781,10 @@ function setPreset(k){S.p=k;S.data={...PRESETS[k].d};const p=PRESETS[k].pal[0];S
 function lum(h){const n=parseInt(h.slice(1),16);const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)}
 const onc=h=>lum(h)>.42?'#161616':'#FFFFFF';
 
-const maxG=()=>rk()<2?4:8;
+const maxG=()=>rk()<3?4:8;
+const maxV=()=>rk()<2?0:rk()<3?4:8;
 const LOCKI='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
-function img(slot,cls=''){if(slot!=='hero'&&+slot>=maxG())return document.body.classList.contains('pub')?'':`<div class="im ph lk ${cls}" data-slot="${slot}" title="Disponível no plano Pro" role="button" aria-label="Foto disponível no plano Pro">${LOCKI}</div>`;
+function img(slot,cls=''){if(slot!=='hero'&&+slot>=maxG())return document.body.classList.contains('pub')?'':`<div class="im ph lk ${cls}" data-slot="${slot}" title="Disponível no plano ${rk()<2?'Pro':'Negócio'}" role="button" aria-label="Foto disponível em plano superior">${LOCKI}</div>`;
  const u=slot==='hero'?S.imgs.hero:S.imgs.g[slot];return u?`<div class="im ${cls}" data-slot="${slot}" title="Trocar foto" style="background-image:url('${u}')"></div>`:`<div class="im ph ${cls}" data-slot="${slot}" title="Adicionar foto" role="button" aria-label="Adicionar foto">${I.cam}</div>`}
 const wa=(msg)=>`https://wa.me/${digits(S.data.whats)}${msg?`?text=${encodeURIComponent(msg)}`:''}`;
 const igU=()=>`https://instagram.com/${esc(String(S.data.insta||'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').split(/[/?]/)[0])}`;
@@ -894,13 +896,18 @@ function cleanPub(){const root=$('page'),secs=new Set();
   const sec=el.closest('section');if(sec)secs.add(sec);
   (el.closest('figure,.vt,.blob')||el).remove()});
  secs.forEach(sec=>{if(!sec.querySelector('.im'))sec.remove()})}
-function drawPage(){drawQcol();{const g=$('gCnt');if(g)g.textContent='Galeria: '+nG()+' de '+maxG()+' fotos'+(rk()<2?' (o plano Pro libera até 8)':'')}const P=PRESETS[S.p];const sc=$('screen');const c=S.colors;const fo=rk()>=2&&FONTS[S.font]?FONTS[S.font]:[P.f1,P.f2];
+const nV=()=>{let n=0;for(let i=0;i<maxV();i++)if((S.imgs.v||[])[i])n++;return n};
+function vidSec(){const m=maxV();if(!m)return '';const pub=document.body.classList.contains('pub');const V=S.imgs.v||[];let h='';
+ for(let i=0;i<m;i++){const u=V[i];if(u)h+=`<div class="vx" data-vs="${i}"><video src="${u}#t=0.1" preload="metadata" playsinline controls></video>${pub?'':`<button class="vdel" type="button" data-vdel="${i}" aria-label="Remover vídeo">×</button>`}</div>`;else if(!pub)h+=`<div class="vx ph" data-vs="${i}" role="button" aria-label="Adicionar vídeo">+ Adicionar<br>vídeo</div>`}
+ return h?`<section class="vds"><h2>Vídeos</h2><div class="vl">${h}</div></section>`:''}
+function drawPage(){drawQcol();{const g=$('gCnt');if(g)g.textContent='Galeria: '+nG()+' de '+maxG()+' fotos'+(rk()<3?' (o plano Negócio libera até 8)':'')+(maxV()?' · Vídeos: '+nV()+' de '+maxV():'')}const P=PRESETS[S.p];const sc=$('screen');const c=S.colors;const fo=rk()>=2&&FONTS[S.font]?FONTS[S.font]:[P.f1,P.f2];
 sc.style.setProperty('--bg',c.bg);sc.style.setProperty('--ink',c.ink);sc.style.setProperty('--ac',c.ac);sc.style.setProperty('--onac',onc(c.ac));sc.style.setProperty('--f1',fo[0]);sc.style.setProperty('--f2',fo[1]);
 sc.dataset.bt=rk()>=2?S.bt:'';
 const top=$('scroll').scrollTop;const d0=document.querySelector('#page .agd');const dl=d0?d0.scrollLeft:0;
 $('page').style.background=rk()>=3&&S.bgm==='grad'?`linear-gradient(180deg,${c.bg} 0%,color-mix(in srgb,${c.ac} 22%,${c.bg}) 100%)`:'';
 $('page').innerHTML=renderPage();
 if(rk()<2)$('page').querySelectorAll('[data-pro="vid"]').forEach(e=>e.remove());
+{const vs=vidSec();if(vs){const fe=$('page').firstElementChild;if(fe)fe.insertAdjacentHTML('beforeend',vs)}}
 if(document.body.classList.contains('pub'))cleanPub();
 if(rk()<3)$('page').firstElementChild.insertAdjacentHTML('beforeend','<div class="lkz">Feito com <b>Linkezito</b></div>');
 $('scroll').scrollTop=top;const d1=document.querySelector('#page .agd');if(d1)d1.scrollLeft=dl;
@@ -927,15 +934,24 @@ $('fHero').onchange=e=>{const f=e.target.files[0];if(f){S.imgs.hero=URL.createOb
 function note(m){const t=$('toast');t.innerHTML='<span>'+m+'</span>';t.classList.add('on');clearTimeout(nudge.h);nudge.h=setTimeout(()=>t.classList.remove('on'),4200)}
 const nG=()=>{let n=0;for(let i=0;i<maxG();i++)if(S.imgs.g[i])n++;return n};
 $('fGal').onchange=e=>{const mx=maxG(),fs=[...e.target.files],fr=[];for(let i=0;i<mx;i++)if(!S.imgs.g[i])fr.push(i);
- if(fs.length>fr.length){if(rk()<2)nudge('pro');else note('Limite de '+mx+' fotos na galeria. Só as primeiras entraram.')}
+ if(fs.length>fr.length){if(rk()<3)nudge(rk()<2?'pro':'biz');else note('Limite de '+mx+' fotos na galeria. Só as primeiras entraram.')}
  fs.slice(0,fr.length).forEach((f,j)=>{S.imgs.g[fr[j]]=URL.createObjectURL(f)});e.target.value='';drawPage()};
 $('fLogo').onchange=e=>{const f=e.target.files[0];if(f){S.imgs.logo=URL.createObjectURL(f);drawPage()}};
 $('bCover').onclick=()=>{if(rk()<2)nudge('pro');else $('fCover').click()};
 $('fCover').onchange=e=>{const f=e.target.files[0];if(f){S.imgs.cover=URL.createObjectURL(f);drawPage()}};
-function pickSlot(k){if(k==='cover'&&rk()<2)return nudge('pro');if(/^\d+$/.test(k)&&+k>=maxG())return rk()<2?nudge('pro'):note('Limite de '+maxG()+' fotos na galeria.');
+function pickSlot(k){if(k==='cover'&&rk()<2)return nudge('pro');if(/^\d+$/.test(k)&&+k>=maxG())return rk()<3?nudge(rk()<2?'pro':'biz'):note('Limite de '+maxG()+' fotos na galeria.');
  const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{const x=f.files&&f.files[0];if(!x)return;const u=URL.createObjectURL(x);if(k==='hero')S.imgs.hero=u;else if(k==='logo')S.imgs.logo=u;else if(k==='cover')S.imgs.cover=u;else S.imgs.g[+k]=u;drawPage()};f.click()}
 $('page').addEventListener('click',e=>{if(document.body.classList.contains('pub'))return;const t=e.target.closest('[data-slot]');if(!t)return;e.preventDefault();e.stopPropagation();pickSlot(t.dataset.slot)},true);
-$('fClear').onclick=()=>{S.imgs={hero:'',g:[],logo:'',cover:''};drawPage()};
+const VMAX=50*1024*1024-1;
+function vidFile(f){const m={mp4:'video/mp4',m4v:'video/mp4',mov:'video/quicktime',webm:'video/webm'};let t=f.type;const ex=(f.name.split('.').pop()||'').toLowerCase();if(!/^video\/(mp4|webm|quicktime)$/.test(t)){if(m[ex])t=m[ex];else return null}return t===f.type?f:new File([f],f.name,{type:t})}
+function addVids(fs){const mx=maxV(),fr=[];S.imgs.v=S.imgs.v||[];for(let i=0;i<mx;i++)if(!S.imgs.v[i])fr.push(i);let j=0,big=0,bad=0;
+ for(const f of fs){if(j>=fr.length)break;const w=vidFile(f);if(!w){bad++;continue}if(w.size>VMAX){big++;continue}S.imgs.v[fr[j++]]=URL.createObjectURL(w)}
+ if(fs.length>j+big+bad)note('Limite de '+mx+' vídeos. Só os primeiros entraram.');else if(big)note('Vídeo grande demais. O limite é 50 MB por vídeo.');else if(bad)note('Formato não aceito. Use vídeo MP4, MOV ou WebM.');drawPage()}
+$('bVid').onclick=()=>{if(rk()<2)nudge('pro');else $('fVid').click()};
+$('fVid').onchange=e=>{const fs=[...e.target.files];e.target.value='';addVids(fs)};
+$('page').addEventListener('click',e=>{if(document.body.classList.contains('pub'))return;const d=e.target.closest('[data-vdel]');if(d){e.preventDefault();e.stopPropagation();S.imgs.v[+d.dataset.vdel]='';drawPage();return}
+ const a=e.target.closest('.vx.ph');if(a){e.preventDefault();e.stopPropagation();const f=document.createElement('input');f.type='file';f.accept='video/mp4,video/webm,video/quicktime,.mp4,.mov,.webm,.m4v';f.onchange=()=>{if(f.files&&f.files[0])addVids([f.files[0]])};f.click()}},true);
+$('fClear').onclick=()=>{S.imgs={hero:'',g:[],logo:'',cover:'',v:S.imgs.v||[]};drawPage()};
 setPreset('bel');
 
 /* mobile: abas Editar / Prévia */
@@ -1102,10 +1118,10 @@ function uiChg(){const d=chgDirty(),b=$('pubChg'),n=$('chgNote');if(b)b.hidden=!
 const PUBM=location.pathname.match(/^\/([a-z0-9][a-z0-9-]{2,29})\/?$/);
 const SLUG_RE=/^[a-z0-9][a-z0-9-]{2,29}$/;
 const SNAPK=['p','data','colors','imgs','links','font','bt','bgm','showPrices','prices','ag','dp'];
-const snapshot=()=>{const o={};SNAPK.forEach(k=>o[k]=S[k]);const r=JSON.parse(JSON.stringify(o));if(r.imgs){const mx=maxG();r.imgs.g=(r.imgs.g||[]).map((x,i)=>i<mx?x:'');if(rk()<2)r.imgs.cover=''}return r};
+const snapshot=()=>{const o={};SNAPK.forEach(k=>o[k]=S[k]);const r=JSON.parse(JSON.stringify(o));if(r.imgs){const mx=maxG();r.imgs.g=(r.imgs.g||[]).map((x,i)=>i<mx?x:'');{const mv=maxV();r.imgs.v=(r.imgs.v||[]).map((x,i)=>i<mv?x:'')}if(rk()<2)r.imgs.cover=''}return r};
 function applySnap(sn){if(!sn||!sn.p)return;SNAPK.forEach(k=>{if(sn[k]!==undefined)S[k]=sn[k]});
  S.data={...PRESETS[S.p].d,...(sn.data||{})};
- S.imgs={hero:'',g:[],logo:'',cover:'',...(sn.imgs||{})};S.imgs.g=(S.imgs.g||[]).map(x=>x||'')}
+ S.imgs={hero:'',g:[],logo:'',cover:'',v:[],...(sn.imgs||{})};S.imgs.g=(S.imgs.g||[]).map(x=>x||'');S.imgs.v=(S.imgs.v||[]).map(x=>x||'')}
 const stTxt=t=>{const e=$('saveSt');if(e)e.textContent=t||''};
 function slugMsg(t,k,html){const m=$('slugMsg');if(html)m.innerHTML=t;else m.textContent=t;m.className='hint '+(k||'')}
 let HEICP=null;
@@ -1125,11 +1141,15 @@ async function upImg(u,name){if(!u||!/^blob:/.test(u))return u;
  const b=await (await fetch(u)).blob();const w=await shrink(b);const ext=w.type==='image/jpeg'?'jpg':'webp';const path=USER.id+'/'+name+'-'+Date.now().toString(36)+'.'+ext;
  const {error}=await sb.storage.from('pages').upload(path,w,{contentType:w.type,upsert:false});if(error)throw error;
  return SB_CFG.url+'/storage/v1/object/public/pages/'+path}
-let BADUP=0;
+async function upVid(u){if(!u||!/^blob:/.test(u))return u;const b=await (await fetch(u)).blob();if(b.size>VMAX)throw new Error('grande');
+ const ext=b.type==='video/webm'?'webm':b.type==='video/quicktime'?'mov':'mp4';const path=USER.id+'/v-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)+'.'+ext;
+ const {error}=await sb.storage.from('videos').upload(path,b,{contentType:b.type,upsert:false});if(error)throw error;return SB_CFG.url+'/storage/v1/object/public/videos/'+path}
+let BADUP=0,BADV=0;
 async function uploadImgs(){const I=S.imgs;let ch=false;BADUP=0;
  const one=async(get,set,name)=>{const u=get();try{const n=await upImg(u,name);if(n!==u){set(n);ch=true}}catch(er){console.error('upload',name,er);BADUP++;set('');ch=true}};
  for(const k of ['hero','logo','cover'])await one(()=>I[k],v=>{I[k]=v},k);
  for(let i=0;i<I.g.length;i++)await one(()=>I.g[i],v=>{I.g[i]=v},'g'+i);
+ BADV=0;if(I.v)for(let i=0;i<I.v.length;i++){const u=I.v[i];try{const n=await upVid(u);if(n!==u){I.v[i]=n;ch=true}}catch(er){console.error('upload video',er);BADV++;I.v[i]='';ch=true}}
  return ch}
 function uiPub(){uiChg();const b=$('pubBtn');if(!b)return;const on=!!(ROW&&ROW.published);
  b.textContent=on?'Despublicar':'Publicar página';b.classList.toggle('off',on);
@@ -1139,6 +1159,7 @@ async function doSave(o){o=o||{};if(!sb||!USER||loading)return;stTxt('Salvando�
   let upd=false;try{upd=await uploadImgs()}catch(er){console.error('upload',er);PEND=true;uiChg();stTxt('');note('Não foi possível enviar a foto agora. Use JPG, PNG ou WebP e tente de novo.');return}
   if(upd){loading=true;drawPage();loading=false}
   if(BADUP){note(BADUP===1?'Uma foto não pôde ser enviada e foi removida. Use JPG, PNG ou WebP e adicione de novo.':BADUP+' fotos não puderam ser enviadas e foram removidas. Use JPG, PNG ou WebP e adicione de novo.')}
+  if(BADV)note(BADV===1?'Um vídeo não pôde ser enviado e foi removido. Use MP4, MOV ou WebM de até 50 MB.':BADV+' vídeos não puderam ser enviados e foram removidos. Use MP4, MOV ou WebM de até 50 MB.');
   const dt=snapshot(),f={};PEND=false;const sl=$('slug').value.trim();let bad=0;const live=o.published===true||!!o.live;if(live)f.pub_data=dt;
   if(sl&&!SLUG_RE.test(sl)){bad=1;slugMsg('Use de 3 a 30 letras minúsculas, números ou hífen.','err');if(live){PEND=true;stTxt('');return}}
   else if(sl!==((ROW&&ROW.slug)||'')){if(SLUGOK===false&&SLUGV===sl){bad=1;slugMsg('Esse endereço não está disponível. Escolha outro.','err');if(live){PEND=true;stTxt('');return}}else f.slug=sl||null}
