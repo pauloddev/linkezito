@@ -636,6 +636,13 @@ body.pub .scroll{height:auto!important;overflow:visible!important}
  <p class="gm-msg" id="gmMsg" aria-live="polite"></p>
  <div class="gm-act"><button class="btn quiet" id="gmNo" type="button">Cancelar</button><button class="btn" id="gmOk" type="button">Criar demo</button></div>
 </div></div>
+<div id="galT" class="gm" hidden role="dialog" aria-modal="true" aria-labelledby="gtT"><div class="gm-box">
+ <h2 id="gtT">Enviar ao cliente</h2>
+ <p class="gm-msg" id="gtInfo"></p>
+ <div><label for="gtMail">E-mail da conta do cliente</label><input id="gtMail" type="email" inputmode="email" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="cliente@email.com"></div>
+ <p class="gm-msg" id="gtMsg" aria-live="polite">O cliente precisa já ter criado a conta no Linkezito.</p>
+ <div class="gm-act" style="flex-direction:column;align-items:stretch"><button class="btn" id="gtMove" type="button">Transferir (sai da minha galeria)</button><button class="btn alt" id="gtCopy" type="button">Enviar uma cópia (mantenho a minha)</button><button class="btn quiet" id="gtNo" type="button">Cancelar</button></div>
+</div></div>
 <div id="toast" role="status"></div>
 
 <div class="amod" id="amod" role="dialog" aria-modal="true" aria-labelledby="aTitle"><div class="abox">
@@ -1202,7 +1209,7 @@ function galCard(p){const sn=snapOf(p),c=(sn&&sn.colors)||{},bg=HEX.test(c.bg)?c
  const ag=dAgo(p.updated_at);if(ag){const sm=document.createElement('small');sm.textContent='editada '+ag;m.appendChild(sm)}b.appendChild(m);
  const a=document.createElement('div');a.className='gc-a';
  const mk=(txt,act,cls)=>{const x=document.createElement('button');x.type='button';x.dataset.a=act;x.textContent=txt;if(cls)x.className=cls;a.appendChild(x)};
- mk('Editar','edit','pri');if(p.published&&p.slug)mk('Abrir','open');if(p.slug)mk('Copiar link','copy');mk('Mudar link','link');mk('Excluir','del','del');
+ mk('Editar','edit','pri');if(p.published&&p.slug)mk('Abrir','open');if(p.slug)mk('Copiar link','copy');mk('Mudar link','link');mk('Enviar ao cliente','send');mk('Excluir','del','del');
  b.appendChild(a);d.appendChild(b);return d}
 function drawGal(){const list=$('galList');if(!list)return;list.innerHTML='';const q=GALQ.trim().toLowerCase();
  PAGES.filter(p=>!q||(galTitle(p)+' '+(p.slug||'')).toLowerCase().includes(q)).forEach(p=>list.appendChild(galCard(p)));
@@ -1219,9 +1226,31 @@ $('galList').onclick=async e=>{const bt=e.target.closest('[data-a]');const card=
  else if(a==='open')window.open('/'+p.slug,'_blank','noopener');
  else if(a==='copy'){const u='https://linkezito.com.br/'+p.slug;try{await navigator.clipboard.writeText(u);note('Link copiado: '+u)}catch(x){note(u)}}
  else if(a==='link')openGM('link',p);
+ else if(a==='send')openGT(p);
  else if(a==='del'){if(!confirm('Excluir a demo "'+galTitle(p)+'"'+(p.slug?' (linkezito.com.br/'+p.slug+')':'')+'? Ela sai do ar e não dá para desfazer.'))return;
   const {error}=await sb.from('pages').delete().eq('id',p.id);if(error){note('Não foi possível excluir. Tente de novo.');return}
   PAGES=PAGES.filter(x=>x.id!==p.id);delete DRAFTS[p.id];if(ROW&&ROW.id===p.id){ROW=null;RAS=null}drawGal();note('Demo excluída.')}};
+/* ===== Enviar ao cliente (transferir ou copiar) ===== */
+let GT=null;
+function gtMsg(t,k){const m=$('gtMsg');m.textContent=t||'';m.className='gm-msg '+(k||'')}
+function openGT(p){GT=p;$('gtInfo').textContent='Demo: '+galTitle(p)+(p.slug?' (linkezito.com.br/'+p.slug+')':'');$('gtMail').value='';gtMsg('O cliente precisa já ter criado a conta no Linkezito.','');$('galT').hidden=false;setTimeout(()=>$('gtMail').focus(),50)}
+function closeGT(){$('galT').hidden=true;GT=null}
+$('gtNo').onclick=closeGT;
+$('galT').addEventListener('mousedown',e=>{if(e.target===$('galT'))closeGT()});
+$('galT').addEventListener('keydown',e=>{if(e.key==='Escape')closeGT()});
+async function sendTo(copiar){if(!GT)return;const em=$('gtMail').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){gtMsg('Digite o e-mail do cliente.','err');return}
+ if(!copiar&&!confirm('Transferir "'+galTitle(GT)+'" para '+em+'? A página passa a ser do cliente e você deixa de editá-la.'))return;
+ const p=GT,b1=$('gtMove'),b2=$('gtCopy');b1.disabled=b2.disabled=true;gtMsg('Enviando…','');
+ try{await flushEd();
+  const {error}=await sb.rpc('transferir_pagina',{p_page:p.id,p_email:em,p_copiar:!!copiar});
+  if(error){const m=String(error.message||'');
+   gtMsg(m.includes('conta_nao_encontrada')?'Não existe conta com esse e-mail. Peça ao cliente para criar a conta primeiro.':m.includes('cliente_ja_tem_pagina')?'Esse cliente já tem uma página na conta dele.':m.includes('mesma_conta')?'Esse é o seu próprio e-mail.':'Não foi possível enviar. Tente de novo.','err');return}
+  closeGT();
+  if(!copiar){PAGES=PAGES.filter(x=>x.id!==p.id);delete DRAFTS[p.id];if(ROW&&ROW.id===p.id){ROW=null;RAS=null}drawGal();note('Página transferida para '+em+'.')}
+  else note('Cópia enviada para '+em+'. Ele escolhe o link na conta dele.')
+ }finally{b1.disabled=b2.disabled=false}}
+$('gtMove').onclick=()=>sendTo(false);$('gtCopy').onclick=()=>sendTo(true);
 function gmMsg(t,k){const m=$('gmMsg');m.textContent=t||'';m.className='gm-msg '+(k||'')}
 function openGM(mode,p){GM={mode,p};GMOK=null;GMAUTO=true;$('gmT').textContent=mode==='new'?'Nova demo':'Mudar o link';$('gmOk').textContent=mode==='new'?'Criar demo':'Salvar link';
  $('gmNameW').hidden=mode!=='new';$('gmName').value='';$('gmSlug').value=mode==='link'?(p.slug||''):'';gmMsg(mode==='link'&&p.published?'Esta demo está no ar: o link antigo deixa de funcionar.':'','');
