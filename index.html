@@ -802,7 +802,7 @@ foto(d){const s=sv();return `<div class="pg p-foto">{{LOGO}}<div class="wm">${es
 <div class="cta">${B('',wa('Olá! Quero agendar um ensaio.'),I.wa,esc(d.cta))}${B('o',igU(),I.ig,'Ver no Instagram')}</div>
 <section><h2>Ensaios</h2><p class="k">O que fazemos</p><ul>${s.map((x,i)=>`<li><i>${String(i+1).padStart(2,'0')}</i>${esc(x)}</li>`).join('')}</ul></section>
 <section data-pro="vid"><h2>Em movimento</h2><p class="k">Nossos vídeos</p><div class="strip">${vids(5)}</div></section>
-<section><h2>Portfólio</h2><p class="k">Memórias para sempre</p><div class="pf">${[0,1,2,3].map(i=>`<figure>${img(i)}<figcaption>${esc(s[i%Math.max(s.length,1)]||'')}</figcaption></figure>`).join('')}</div></section>
+<section><h2>Portfólio</h2><p class="k">Memórias para sempre</p><div class="pf">${[0,1,2,3].map(i=>`<figure>${img(i)}</figure>`).join('')}</div></section>
 <div class="about"><h2>Sobre o estúdio</h2><p>${esc(d.bio)}</p></div>
 <section><h2>Vamos conversar</h2><div style="margin-top:12px">${row(I.wa,'WhatsApp',esc(d.whats),wa())}${row(I.ig,'Instagram','@'+esc(d.insta),igU())}${row(I.pin,'Endereço',esc(d.address),map())}${row(I.clock,'Atendimento',esc(d.hours),map())}</div></section>
 <div class="foot">© ${esc(d.name)} · ${esc(d.local)}</div></div>`},
