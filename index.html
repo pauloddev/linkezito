@@ -740,7 +740,7 @@ const INC={basic:['Todos os 8 layouts','Cor de fundo e de destaque livres, mais 
  biz:['Tudo do Pro','Sem o selo da Linkezito no rodapé','Agendamento: você define dias, turnos e horários','Tabela de até 15 serviços com preços','Fundo da página em degradê']};
 const FONTS={classica:["'Cormorant Garamond',serif","'Manrope',sans-serif"],moderna:["'Bricolage Grotesque',sans-serif","'Manrope',sans-serif"],elegante:["'DM Serif Display',serif","'DM Sans',sans-serif"]};
 const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];const TN={m:'Manhã',t:'Tarde',n:'Noite'};
-const rk=()=>PLAN[S.plan].r;
+var ADM=false;const rk=()=>ADM?3:PLAN[S.plan].r;
 const pad=n=>String(n).padStart(2,'0');
 const tmin=x=>{const [h,m]=String(x||'0:0').split(':').map(Number);return (h||0)*60+(m||0)};
 const hhmm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
@@ -1014,7 +1014,8 @@ function contaAtiva(){return !!(CONTA&&CONTA.plan_expires_at&&new Date(CONTA.pla
 function planoNome(k){return (PLAN[k]||PLAN.basic).n}
 async function loadConta(){if(!sb||!USER||demo){CONTA=null;uiConta();return}
  try{const {data}=await sb.from('contas').select('*').eq('user_id',USER.id).maybeSingle();CONTA=data||null}catch(e){CONTA=null}
- if(contaAtiva()&&CONTA.plan){S.plan=CONTA.plan;try{drawAll()}catch(e){}}uiConta()}
+ ADM=!!(CONTA&&CONTA.is_admin);if(ADM)S.plan='biz';else if(contaAtiva()&&CONTA.plan){S.plan=CONTA.plan}
+ if(contaAtiva()||ADM){try{drawAll()}catch(e){}}uiConta()}
 function uiConta(){const r=$('subRow');if(!r)return;if(!USER||demo){r.hidden=true;return}r.hidden=false;
  const ativa=contaAtiva(),c=CONTA||{},pl=planoNome(c.plan);
  if(ativa&&c.mp_assinatura_id)r.innerHTML='<span>Plano <b>'+pl+'</b> ativo · renova sozinho em <b>'+dBr(c.plan_expires_at)+'</b></span><button class="btn off" id="subCancel" type="button">Cancelar renovação</button>';
@@ -1178,7 +1179,7 @@ function pageLabel(p){return p.slug?('/'+p.slug):'(sem endereço ainda)'}
 function drawDemo(){document.body.classList.toggle('adm',isAdmin());const c=$('cDemo');if(!c)return;c.hidden=!(isAdmin()&&ROW);if(c.hidden)return;$('pgCur').textContent=(ROW.slug?'linkezito.com.br/'+ROW.slug:'sem link ainda')+(ROW.published?' · no ar':' · rascunho')}
 function openPage(p){ROW=p||null;RAS=p?(DRAFTS[p.id]||null):null;loading=true;PEND=false;
  const sn=RAS||(ROW&&ROW.pub_data);if(sn&&sn.p)applySnap(sn);else applySnap({p:S.p,data:{},colors:PRESETS[S.p].pal[0]?{bg:PRESETS[S.p].pal[0][0],ink:PRESETS[S.p].pal[0][1],ac:PRESETS[S.p].pal[0][2]}:S.colors,imgs:{}});
- S.plan=contaAtiva()?CONTA.plan:'basic';$('slug').value=(ROW&&ROW.slug)||'';SLUGOK=null;
+ S.plan=ADM?'biz':contaAtiva()?CONTA.plan:'basic';$('slug').value=(ROW&&ROW.slug)||'';SLUGOK=null;
  document.body.classList.contains('edt')?drawFields():0;drawAll();loading=false;uiPub();drawDemo()}
 async function loadMine(){if(!sb||!USER||loadedFor===USER.id)return;loadedFor=USER.id;loading=true;await loadConta();
  try{
