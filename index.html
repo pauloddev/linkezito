@@ -738,7 +738,7 @@ let S={p:'bel',data:{},colors:{},imgs:{hero:'',g:[],logo:'',cover:''},links:[{n:
  ag:{on:true,days:[0,1,1,1,1,1,1],dur:60,turns:{m:{on:true,a:'09:00',b:'12:00'},t:{on:true,a:'14:00',b:'18:00'},n:{on:false,a:'18:30',b:'21:00'}},sel:{d:'',t:'',s:''}}};
 const PLAN={basic:{r:1,n:'Básico',p:'9,90',t:'Para começar'},pro:{r:2,n:'Pro',p:'19,90',t:'Para se destacar'},biz:{r:3,n:'Negócio',p:'39,90',t:'Para vender e agendar'}};
 const INC={basic:['Todos os 8 layouts','Cor de fundo e de destaque livres, mais 2 paletas sugeridas','Logo ou foto de perfil redonda','Galeria de até 4 fotos','Selo “Feito com Linkezito” no rodapé'],
- pro:['Tudo do Básico','4 paletas e cor do texto livre','3 opções de fonte e 3 formatos de botão','Foto de capa atrás do logo','Galeria de até 8 fotos e carrossel de vídeos','Selo “Feito com Linkezito” no rodapé'],
+ pro:['Tudo do Básico','4 paletas e cor do texto livre','3 opções de fonte e 3 formatos de botão','Foto de capa atrás do logo','Galeria de até 8 fotos','Selo “Feito com Linkezito” no rodapé'],
  biz:['Tudo do Pro','Sem o selo da Linkezito no rodapé','Agendamento: você define dias, turnos e horários','Tabela de até 15 serviços com preços','Fundo da página em degradê']};
 const FONTS={classica:["'Cormorant Garamond',serif","'Manrope',sans-serif"],moderna:["'Bricolage Grotesque',sans-serif","'Manrope',sans-serif"],elegante:["'DM Serif Display',serif","'DM Sans',sans-serif"]};
 const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];const TN={m:'Manhã',t:'Tarde',n:'Noite'};
@@ -801,7 +801,6 @@ foto(d){const s=sv();return `<div class="pg p-foto">{{LOGO}}<div class="wm">${es
 <h1>${em(d.tagline)}</h1><p class="sub">${esc(d.bio)}</p>
 <div class="cta">${B('',wa('Olá! Quero agendar um ensaio.'),I.wa,esc(d.cta))}${B('o',igU(),I.ig,'Ver no Instagram')}</div>
 <section><h2>Ensaios</h2><p class="k">O que fazemos</p><ul>${s.map((x,i)=>`<li><i>${String(i+1).padStart(2,'0')}</i>${esc(x)}</li>`).join('')}</ul></section>
-<section data-pro="vid"><h2>Em movimento</h2><p class="k">Nossos vídeos</p><div class="strip">${vids(5)}</div></section>
 <section><h2>Portfólio</h2><p class="k">Memórias para sempre</p><div class="pf">${[0,1,2,3].map(i=>`<figure>${img(i)}</figure>`).join('')}</div></section>
 <div class="about"><h2>Sobre o estúdio</h2><p>${esc(d.bio)}</p></div>
 <section><h2>Vamos conversar</h2><div style="margin-top:12px">${row(I.wa,'WhatsApp',esc(d.whats),wa())}${row(I.ig,'Instagram','@'+esc(d.insta),igU())}${row(I.pin,'Endereço',esc(d.address),map())}${row(I.clock,'Atendimento',esc(d.hours),map())}</div></section>
@@ -815,7 +814,6 @@ bel(d){const s=sv();return `<div class="pg p-bel">{{LOGO}}
 <a class="lb" href="${igU()}" target="_blank" rel="noopener"><span class="ic">${I.ig}</span>Instagram<span>${I.arrow}</span></a>
 <a class="lb" href="${mail()}"><span class="ic">${I.mail}</span>Enviar e-mail<span>${I.arrow}</span></a></div>
 <section><h2>Trabalhos em destaque</h2><div class="g4">${[0,1,2,3].map(i=>img(i)).join('')}</div></section>
-<section data-pro="vid"><h2>Vídeos</h2><div class="strip">${vids(6)}</div></section>
 <section><h2>Agende sem burocracia</h2><form id="fm"><input name="n" placeholder="Seu nome (opcional)"><input name="s" placeholder="Serviço desejado (opcional)"><textarea name="m" placeholder="Mensagem (opcional)"></textarea><small>Preencha só o que quiser. Nenhum campo é obrigatório.</small><a class="b" id="fmGo" href="${wa()}" target="_blank" rel="noopener">${I.wa}<span>Enviar pelo WhatsApp</span></a></form></section>
 <section><h2>Onde estamos</h2><div class="info">${row(I.pin,'Endereço',esc(d.address),map())}${row(I.clock,'Atendimento',esc(d.hours),map())}</div></section>
 <div class="foot">${esc(d.name)} · ${esc(d.local)}</div></div>`},
