@@ -15,7 +15,12 @@ module.exports = async (req, res) => {
     })
     if (r.ok) {
       const rows = await r.json()
-      for (const p of rows) if (/^[a-z0-9][a-z0-9-]{2,29}$/.test(p.slug || '')) urls.push({ loc: `${SITE}/${p.slug}`, pr: '0.6', mod: (p.updated_at || '').slice(0, 10) })
+      // Demos (páginas de contas admin) ficam fora do Google.
+      const d = await fetch(`${SB_URL}/rest/v1/rpc/paginas_demo`, {
+        headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` },
+      })
+      const demos = new Set(d.ok ? await d.json() : [])
+      for (const p of rows) if (d.ok && !demos.has(p.slug) && /^[a-z0-9][a-z0-9-]{2,29}$/.test(p.slug || '')) urls.push({ loc: `${SITE}/${p.slug}`, pr: '0.6', mod: (p.updated_at || '').slice(0, 10) })
     }
   } catch {}
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

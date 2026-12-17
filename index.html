@@ -1349,6 +1349,7 @@ async function loadPublic(slug){
  try{const {data}=await sb.from('pages').select('plan,pub_data,slug').eq('slug',slug).maybeSingle();
   if(!data||!data.pub_data||!data.pub_data.p)return nf();
   document.body.classList.add('pub');document.body.classList.remove('vit','edt');
+  sb.rpc('paginas_demo').then(r=>{if(Array.isArray(r.data)&&r.data.includes(slug))document.querySelector('meta[name="robots"]').content='noindex'},()=>{});
   applySnap(data.pub_data);S.plan=(data.plan==='biz'&&PLAN[data.pub_data.dp])?data.pub_data.dp:data.plan;loading=true;drawPage();loading=false;
   document.title=(S.data.name&&!/sua marca/i.test(S.data.name)?S.data.name:'Linkezito');try{const nm=document.title,ds=String(S.data.bio||S.data.tagline||'').replace(/\*/g,'').slice(0,155)||('Links e contatos de '+nm);const u='https://linkezito.com.br/'+slug;
  const set=(sel,at,v)=>{let e=document.querySelector(sel);if(!e){e=document.createElement(sel.startsWith('link')?'link':'meta');const m=sel.match(/\[(\w+)="([^"]+)"\]/);if(m)e.setAttribute(m[1],m[2]);document.head.appendChild(e)}e.setAttribute(at,v)};
