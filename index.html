@@ -789,7 +789,11 @@ function fixInk(){const P=PRESETS[S.p],bg=S.colors.bg,ok=new Set([...P.pal.slice
 function clampColors(){fixInk()}
 function setPlan(k){if(isAdmin())return;S.plan=k;if(rk()<2)clampColors();drawAll()}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)setPlan(g.dataset.go)});
-function setPreset(k){S.p=k;S.data={...PRESETS[k].d};const p=PRESETS[k].pal[0];S.colors={bg:p[0],ink:p[1],ac:p[2]};$('scroll').scrollTop=0;drawAll()}
+function setPreset(k){const o=PRESETS[S.p],od=(o&&o.d)||{},op=o&&o.pal&&o.pal[0],oc=S.colors||{},nd={...PRESETS[k].d};
+ Object.keys(S.data||{}).forEach(f=>{const v=S.data[f];if(v!==undefined&&v!==null&&v!==''&&v!==od[f])nd[f]=v});
+ const p=PRESETS[k].pal[0];let c={bg:p[0],ink:p[1],ac:p[2]};
+ if(op){['bg','ink','ac'].forEach((n,i)=>{if(oc[n]&&oc[n].toLowerCase()!==String(op[i]).toLowerCase())c[n]=oc[n]})}
+ S.p=k;S.data=nd;S.colors=c;$('scroll').scrollTop=0;drawAll();if(typeof scheduleSave==='function')try{scheduleSave()}catch(e){}}
 
 function lum(h){const n=parseInt(h.slice(1),16);const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)}
 const onc=h=>lum(h)>.42?'#161616':'#FFFFFF';
