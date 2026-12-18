@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<script>if(/^\/[a-z0-9][a-z0-9-]{2,29}\/?$/.test(location.pathname)){document.documentElement.classList.add('pubboot');setTimeout(function(){document.documentElement.classList.remove('pubboot')},9000)}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://tmkkfuocbokfrupxinfk.supabase.co" crossorigin><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" crossorigin>
+<style>html.pubboot,html.pubboot body{background:#faf7f2!important}html.pubboot body>*{display:none!important}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Linkezito: seu link na bio profissional, feito para o Brasil</title>
@@ -1016,7 +1019,7 @@ async function initAuth(){
  try{await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
   sb=supabase.createClient(SB_CFG.url,SB_CFG.key,{auth:{flowType:'pkce'}});if(PUBM){await loadPublic(PUBM[1]);return}
   const {data}=await sb.auth.getSession();USER=data.session?data.session.user:null;
-  sb.auth.onAuthStateChange((_e,ss)=>{USER=ss?ss.user:null;uiAuth();if(USER)setTimeout(loadMine,0)});uiAuth();route();await loadMine()}catch(e){$('aMsg').textContent='Não foi possível conectar. Tente de novo.'}}
+  sb.auth.onAuthStateChange((_e,ss)=>{USER=ss?ss.user:null;uiAuth();if(USER)setTimeout(loadMine,0)});uiAuth();route();await loadMine()}catch(e){document.documentElement.classList.remove('pubboot');route();$('aMsg').textContent='Não foi possível conectar. Tente de novo.'}}
 function uiAuth(){const b=$('tLogin');b.textContent=USER?'Minha conta':'Entrar'}
 function ptErr(m){m=String(m||'').toLowerCase();
  if(m.includes('invalid login'))return 'E-mail ou senha incorretos.';
@@ -1344,7 +1347,8 @@ $('gmOk').onclick=async()=>{if(!GM)return;const v=$('gmSlug').value;clearTimeout
    if(error){gmMsg(error.code==='23505'?'Esse link já está em uso. Escolha outro.':'Não foi possível mudar o link. Tente de novo.','err');return}
    const i=PAGES.findIndex(x=>x.id===data.id);if(i>=0)PAGES[i]=data;if(ROW&&ROW.id===data.id)ROW=data;closeGM();drawGal();note('Link alterado: linkezito.com.br/'+v)}
  }finally{bt.disabled=false}};
-async function loadPublic(slug){
+async function loadPublic(slug){try{await loadPublic0(slug)}finally{document.documentElement.classList.remove('pubboot')}}
+async function loadPublic0(slug){
  const nf=()=>{{const m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.appendChild(m);document.title='Página não encontrada | Linkezito'}document.body.innerHTML='<div class="nf"><h1>Página não encontrada</h1><p>Este endereço não existe ou ainda não foi publicado.</p><a href="/">Criar a minha página no Linkezito</a></div>'};
  try{const {data}=await sb.from('pages').select('plan,pub_data,slug').eq('slug',slug).maybeSingle();
   if(!data||!data.pub_data||!data.pub_data.p)return nf();
@@ -1357,7 +1361,7 @@ async function loadPublic(slug){
  const im=S.imgs&&(S.imgs.logo||S.imgs.hero||S.imgs.cover);if(im&&/^https:/.test(im))set('meta[property="og:image"]','content',im)}catch(e){}
   document.body.style.setProperty('--pbg',S.colors.bg);
  }catch(e){nf()}}
-if(!((location.hash==="#editor"||location.hash==="#demos")&&!demo&&!PUBM))route();uiAuth();initAuth();
+if(!((location.hash==="#editor"||location.hash==="#demos")&&!demo&&!PUBM)&&!(PUBM&&!demo))route();uiAuth();initAuth();
 
 window.__ready=1;
 </script>
