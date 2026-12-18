@@ -59,9 +59,9 @@ module.exports = async (req, res) => {
     const dir = path.join(__dirname, '_fonts')
     const fonts = [400, 700, 800].map((w) => ({ name: 'Inter', data: fs.readFileSync(path.join(dir, `inter-latin-${w}-normal.woff`)), weight: w, style: 'normal' }))
     const svg = await satori(el, { width: 1200, height: 630, fonts })
-    const png = new Resvg(svg).render().asPng()
+    const png = await require('sharp')(new Resvg(svg).render().asPng()).jpeg({ quality: 84, mozjpeg: true }).toBuffer()
     res.statusCode = 200
-    res.setHeader('Content-Type', 'image/png')
+    res.setHeader('Content-Type', 'image/jpeg')
     res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=86400')
     res.end(png)
   } catch (e) {
