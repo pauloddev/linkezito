@@ -1,0 +1,10 @@
+{
+  "name": "linkezito",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "satori": "0.10.14",
+    "sharp": "0.33.5"
+  }
+}

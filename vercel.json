@@ -7,7 +7,7 @@
     },
     {
       "source": "/:slug([a-z0-9][a-z0-9-]{2,29})",
-      "destination": "/"
+      "destination": "/api/p?slug=:slug"
     }
   ],
   "headers": [
@@ -57,5 +57,13 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/p.js": {
+      "includeFiles": "index.html"
+    },
+    "api/og.js": {
+      "includeFiles": "api/_fonts/**"
+    }
+  }
 }
